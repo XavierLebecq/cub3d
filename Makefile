@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: xlebecq <marvin@42.fr>                     +#+  +:+       +#+         #
+#    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
-#    Created: 2025/06/06 14:59:16 by xlebecq           #+#    #+#              #
-#    Updated: 2025/06/06 16:33:30 by xlebecq          ###   ########.fr        #
+#    Created: 2025/06/07 23:15:04 by xlebecq           #+#    #+#              #
+#    Updated: 2025/06/08 14:30:26 by xlebecq          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -20,17 +20,16 @@ LIBFT_DIR = ./libft/
 SRCS_DIR = ./srcs/
 OBJS_DIR = .objs/
 
-LIBS = -lmlx
+LIBS = -L./minilibx-linux -lmlx
 LIBFT = $(LIBFT_DIR)/libft.a
 
-CFLAGS += -I$(HEADER_DIR) -I$(LIBFT_DIR)
+CFLAGS += -I$(HEADER_DIR) -I$(LIBFT_DIR) -I./minilibx-linux
 
-BLUE = \033[34m
-GREEN = \033[32m
-RESET = \033[0m
+SRC_FILES = \
+	main.c
 
-SRCS = \
-       main.c
+SRCS = $(addprefix $(SRCS_DIR), $(SRC_FILES))
+OBJS = $(addprefix $(OBJS_DIR), $(SRC_FILES:.c=.o))
 
 all: $(LIBFT) $(NAME)
 
@@ -38,29 +37,21 @@ $(LIBFT):
 	$(MAKE) -C $(LIBFT_DIR)
 
 $(NAME): $(OBJS)
-	$(CC) $(CLAGS) $(OBJS) -L$(LIBFT_DIR) -lft $(LIBS) -o $(NAME)
-	@echo "$(BLUE)[LINK]$(RESET) $(GREEN)$(NAME) successfully built.$(RESET)"
+	$(CC) $(CFLAGS) $(OBJS) -L$(LIBFT_DIR) -lft $(LIBS) -o $(NAME)
 
-$(OBJS_DIR)%.o $(SRCS_DIR)$.c
+$(OBJS_DIR)%.o: $(SRCS_DIR)%.c
 	mkdir -p $(dir $@)
-	$(CC) $(CLFAGS) -c $< -o $@
-	@echo "$(BLUE)[CC]$(RESET) compiling $<"
-
+	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
 	$(MAKE) clean -C $(LIBFT_DIR)
 	$(RM) -r $(OBJS_DIR)
-	@echo "$(GREEN)Cleaned object files. $(RESET)"
 
 fclean: clean
 	$(RM) $(NAME)
-	@echo "$(GREEN)Fully cleaned $(NAME).$(RESET)"
 
 re: fclean all
 
-run: all
-	@echo "$(GREEN)Starting $(NAME)...$(RESET)"
-	./$(NAME)
+-include $(OBJS:.o=.d)
 
-
-
+.PHONY: all clean fclean re
