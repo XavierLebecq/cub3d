@@ -6,7 +6,7 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/06/07 23:15:04 by xlebecq           #+#    #+#              #
-#    Updated: 2025/06/08 14:30:26 by xlebecq          ###   ########.fr        #
+#    Updated: 2025/06/08 14:44:26 by xlebecq          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -21,12 +21,11 @@ SRCS_DIR = ./srcs/
 OBJS_DIR = .objs/
 
 LIBS = -L./minilibx-linux -lmlx
-LIBFT = $(LIBFT_DIR)/libft.a
 
 CFLAGS += -I$(HEADER_DIR) -I$(LIBFT_DIR) -I./minilibx-linux
 
 SRC_FILES = \
-	main.c
+       main.c
 
 SRCS = $(addprefix $(SRCS_DIR), $(SRC_FILES))
 OBJS = $(addprefix $(OBJS_DIR), $(SRC_FILES:.c=.o))
@@ -41,7 +40,7 @@ $(NAME): $(OBJS)
 
 $(OBJS_DIR)%.o: $(SRCS_DIR)%.c
 	mkdir -p $(dir $@)
-	$(CC) $(CFLAGS) -c $< -o $@
+	$(CC) $(CLFAGS) -c $< -o $@
 
 clean:
 	$(MAKE) clean -C $(LIBFT_DIR)
