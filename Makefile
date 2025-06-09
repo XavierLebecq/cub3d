@@ -6,7 +6,7 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/06/07 23:15:04 by xlebecq           #+#    #+#              #
-#    Updated: 2025/06/08 14:44:26 by xlebecq          ###   ########.fr        #
+#    Updated: 2025/06/09 11:55:31 by xlebecq          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -15,12 +15,16 @@ CC = cc
 CFLAGS = -Wall -Wextra -Werror -MMD -MP -Wunused-function -g3
 RM = rm -f
 
-HEADER_DIR = ./includes/
-LIBFT_DIR = ./libft/
-SRCS_DIR = ./srcs/
+HEADER_DIR = includes/
+LIBFT_DIR = libft/
+SRCS_DIR = srcs/
 OBJS_DIR = .objs/
+MLX_DIR = minilibx-linux
 
-LIBS = -L./minilibx-linux -lmlx
+LIBFT = $(LIBFT_DIR)/libft.a
+MLX = $(MLX_DIR)/libmlx.a
+
+LDLIBS = -L$(LIBFT_DIR) -lft -L$(MLX_DIR) -lmlx
 
 CFLAGS += -I$(HEADER_DIR) -I$(LIBFT_DIR) -I./minilibx-linux
 
@@ -30,20 +34,24 @@ SRC_FILES = \
 SRCS = $(addprefix $(SRCS_DIR), $(SRC_FILES))
 OBJS = $(addprefix $(OBJS_DIR), $(SRC_FILES:.c=.o))
 
-all: $(LIBFT) $(NAME)
+all: $(LIBFT) $(MLX) $(NAME)
 
 $(LIBFT):
 	$(MAKE) -C $(LIBFT_DIR)
 
+$(MLX):
+	$(MAKE) -C $(MLX_DIR)
+
 $(NAME): $(OBJS)
-	$(CC) $(CFLAGS) $(OBJS) -L$(LIBFT_DIR) -lft $(LIBS) -o $(NAME)
+	$(CC) $(CFLAGS) $(OBJS) $(LDLIBS) -o $(NAME)
 
 $(OBJS_DIR)%.o: $(SRCS_DIR)%.c
 	mkdir -p $(dir $@)
-	$(CC) $(CLFAGS) -c $< -o $@
+	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	$(MAKE) clean -C $(LIBFT_DIR)
+	$(MAKE) fclean -C $(LIBFT_DIR)
+	$(MAKE) clean -C $(MLX_DIR)
 	$(RM) -r $(OBJS_DIR)
 
 fclean: clean

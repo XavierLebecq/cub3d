@@ -6,14 +6,20 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/08 14:34:15 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/06/08 14:34:18 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/06/08 18:13:02 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdio.h>
+#include "cub3d.h"
 
 int main()
 {
-	printf("test\n");
+	char 	*str;
+	int	nbr;
+
+	str = "42";
+	nbr = ft_atoi(str);
+	printf("%d\n", nbr);
 	return (0);
+	printf("test\n");
 }
