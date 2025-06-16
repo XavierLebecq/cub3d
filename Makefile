@@ -6,11 +6,11 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/06/07 23:15:04 by xlebecq           #+#    #+#              #
-#    Updated: 2025/06/09 11:55:31 by xlebecq          ###   ########.fr        #
+#    Updated: 2025/06/16 23:09:19 by xlebecq          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-NAME = cub3d
+NAME = cub3D
 CC = cc
 CFLAGS = -Wall -Wextra -Werror -MMD -MP -Wunused-function -g3
 RM = rm -f
