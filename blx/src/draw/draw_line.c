@@ -6,7 +6,7 @@
 /*   By: maiboyer <maiboyer@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/23 16:58:47 by maiboyer          #+#    #+#             */
-/*   Updated: 2024/11/19 17:14:25 by maiboyer         ###   ########.fr       */
+/*   Updated: 2025/06/23 23:29:20 by maiboyer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,9 +34,9 @@ void	_swap_vi2d(t_vi2d *lhs, t_vi2d *rhs)
 void	_line_low(t_blx *ctx, t_vi2d p0, t_vi2d p1, t_color col)
 {
 	t_vi2d	d;
-	int	delta;
+	int		delta;
 	t_vi2d	p;
-	int	yi;
+	int		yi;
 
 	d = vi2d(p1.x - p0.x, p1.y - p0.y);
 	yi = 1;
@@ -63,9 +63,9 @@ void	_line_low(t_blx *ctx, t_vi2d p0, t_vi2d p1, t_color col)
 void	_line_high(t_blx *ctx, t_vi2d p0, t_vi2d p1, t_color col)
 {
 	t_vi2d	d;
-	int	delta;
+	int		delta;
 	t_vi2d	p;
-	int	xi;
+	int		xi;
 
 	d = vi2d(p1.x - p0.x, p1.y - p0.y);
 	xi = 1;

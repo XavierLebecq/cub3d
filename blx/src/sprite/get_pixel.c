@@ -6,7 +6,7 @@
 /*   By: lgasqui <lgasqui@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/24 00:48:23 by maiboyer          #+#    #+#             */
-/*   Updated: 2025/06/23 17:55:19 by maiboyer         ###   ########.fr       */
+/*   Updated: 2025/06/23 23:30:41 by maiboyer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,13 +15,13 @@
 
 #include <stdlib.h>
 
-static double blx_double_clamp(double min, double val, double max)
+static double	blx_double_clamp(double min, double val, double max)
 {
 	if (val < min)
-		return min;
+		return (min);
 	if (val > max)
-		return max;
-	return val;
+		return (max);
+	return (val);
 }
 
 static t_error	sprite_get_pixel_other_bpp(\
@@ -36,7 +36,7 @@ static t_error	sprite_get_pixel_other_bpp(\
 t_error	sprite_get_pixel(t_sprite *spr, t_vi2d pos, t_color *out)
 {
 	unsigned char	*addr;
-	t_color	col;
+	t_color			col;
 
 	if (!(pos.x >= 0 && pos.x < spr->width && pos.y >= 0 && \
 		pos.y < spr->height))

@@ -6,7 +6,7 @@
 /*   By: maiboyer <maiboyer@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/15 14:05:08 by maiboyer          #+#    #+#             */
-/*   Updated: 2025/06/23 16:56:21 by maiboyer         ###   ########.fr       */
+/*   Updated: 2025/06/23 23:18:21 by maiboyer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,8 +18,8 @@
 void	_blx_get_mouse_pos(t_blx *blx)
 {
 	blx->inputs.mouse_old_pos = blx->inputs.mouse_pos;
-	mlx_mouse_get_pos(blx->mlx, blx->win, &blx->inputs.mouse_pos.x, \
-						&blx->inputs.mouse_pos.y);
+	mlx_mouse_get_pos(blx->mlx, blx->win, &blx->inputs.mouse_pos.x,
+		&blx->inputs.mouse_pos.y);
 }
 
 void	blx_set_mouse_pos(t_blx *blx, t_vi2d pos)

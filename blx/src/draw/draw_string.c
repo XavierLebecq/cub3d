@@ -6,7 +6,7 @@
 /*   By: maiboyer <maiboyer@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/27 19:02:59 by maiboyer          #+#    #+#             */
-/*   Updated: 2025/06/23 17:51:22 by maiboyer         ###   ########.fr       */
+/*   Updated: 2025/06/23 23:30:00 by maiboyer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,7 @@ static inline t_draw_mode	handle_draw_mode(t_blx *app, t_color col)
 	return (m);
 }
 
-void	blx_draw_string(t_blx *app, t_vi2d pos, const char * sText, t_color col)
+void	blx_draw_string(t_blx *app, t_vi2d pos, const char *sText, t_color col)
 {
 	t_vi2d		s;
 	t_draw_mode	m;

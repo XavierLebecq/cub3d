@@ -6,12 +6,12 @@
 /*   By: lgasqui <lgasqui@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/21 21:59:18 by maiboyer          #+#    #+#             */
-/*   Updated: 2025/06/23 17:45:43 by maiboyer         ###   ########.fr       */
+/*   Updated: 2025/06/23 23:12:59 by maiboyer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef SPRITE_H
-# define SPRITE_H
+#ifndef BLX_SPRITE_H
+# define BLX_SPRITE_H
 
 # include "blx_colors.h"
 # include "blx_vec2.h"
@@ -27,11 +27,11 @@ typedef struct s_sprite
 {
 	t_blx				*ctx;
 	void				*img;
-	int				width;
-	int				height;
-	unsigned char				*data;
-	int				bpp;
-	unsigned int				line_size;
+	int					width;
+	int					height;
+	unsigned char		*data;
+	int					bpp;
+	unsigned int		line_size;
 	bool				big_endian;
 }						t_sprite;
 
@@ -40,7 +40,7 @@ typedef struct s_sprite
 /// @param path the path to the XPM file
 /// @param[out] out the output sprite
 /// @return true if an error occured, false otherwise
-t_error					blx_sprite_from_xpm(t_blx *ctx, char * path,
+t_error					blx_sprite_from_xpm(t_blx *ctx, char *path,
 							t_sprite *out);
 
 /// @brief Create a new sprite
@@ -101,6 +101,6 @@ void					sprite_draw_onto(t_sprite *dest, t_vi2d pos,
 /// @param sText The string to draw
 /// @param col The color of the string
 void					sprite_draw_string(t_sprite *spr, t_vi2d pos,
-							const char * sText, t_color col);
+							const char *sText, t_color col);
 
 #endif

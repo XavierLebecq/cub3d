@@ -1,17 +1,17 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   colors.h                                           :+:      :+:    :+:   */
+/*   blx_colors.h                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: maiboyer <maiboyer@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/13 17:49:02 by maiboyer          #+#    #+#             */
-/*   Updated: 2025/06/23 16:49:51 by maiboyer         ###   ########.fr       */
+/*   Updated: 2025/06/23 23:07:45 by maiboyer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef COLORS_H
-# define COLORS_H
+#ifndef BLX_COLORS_H
+# define BLX_COLORS_H
 
 typedef __attribute__((aligned(4))) struct s_color
 {

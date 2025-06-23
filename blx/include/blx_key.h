@@ -6,14 +6,14 @@
 /*   By: maiboyer <maiboyer@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/13 18:15:50 by maiboyer          #+#    #+#             */
-/*   Updated: 2025/06/23 17:44:50 by maiboyer         ###   ########.fr       */
+/*   Updated: 2025/06/23 23:10:40 by maiboyer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef BLX_KEY_H
 # define BLX_KEY_H
 
-#include <stdbool.h>
+# include <stdbool.h>
 
 typedef enum e_keysym
 {
@@ -161,10 +161,10 @@ typedef enum e_keysym
 	KB_Super_R = 0xffec,
 	KB_Hyper_L = 0xffed,
 	KB_Hyper_R = 0xffee,
-}						t_keysym;
+}							t_keysym;
 
-typedef struct s_keystorage  t_keystorage;
-typedef struct s_blx	t_blx;
+typedef struct s_keystorage	t_keystorage;
+typedef struct s_blx		t_blx;
 
 /// @brief Convert a keysym to a bit index
 /// @param key the keysym to convert

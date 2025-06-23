@@ -6,7 +6,7 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/06/07 23:15:04 by xlebecq           #+#    #+#              #
-#    Updated: 2025/06/23 22:02:10 by maiboyer         ###   ########.fr        #
+#    Updated: 2025/06/23 22:32:05 by maiboyer         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -16,11 +16,11 @@ CFLAGS = -Wall -Wextra -Werror -MMD -MP
 RM = rm -f
 
 HEADER_DIR = includes/
-LIBFT_DIR = libft/
-SRCS_DIR = srcs/
-OBJS_DIR = .objs/
-MLX_DIR = ./minilibx-linux
-BLX_DIR = ./blx
+LIBFT_DIR  = libft/
+SRCS_DIR   = srcs/
+OBJS_DIR   = .objs/
+MLX_DIR    = ./minilibx-linux
+BLX_DIR    = ./blx
 
 LIBFT = $(LIBFT_DIR)/libft.a
 MLX = $(MLX_DIR)/libmlx.a

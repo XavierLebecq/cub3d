@@ -1,17 +1,17 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   xdata.h                                            :+:      :+:    :+:   */
+/*   blx_xdata.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: maiboyer <maiboyer@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/21 17:20:57 by maiboyer          #+#    #+#             */
-/*   Updated: 2023/12/21 20:15:32 by maiboyer         ###   ########.fr       */
+/*   Updated: 2025/06/23 23:08:11 by maiboyer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef XDATA_H
-# define XDATA_H
+#ifndef BLX_XDATA_H
+# define BLX_XDATA_H
 
 # define KEYPRESS 2
 # define KEYRELEASE 3

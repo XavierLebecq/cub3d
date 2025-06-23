@@ -6,7 +6,7 @@
 /*   By: maiboyer <maiboyer@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/24 12:41:45 by maiboyer          #+#    #+#             */
-/*   Updated: 2024/11/19 17:08:44 by maiboyer         ###   ########.fr       */
+/*   Updated: 2025/06/23 23:28:59 by maiboyer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ static inline void	_print_point(\
 void	blx_draw_circle(t_blx *app, t_vi2d center, int r, t_color col)
 {
 	t_vi2d	pos;
-	int	p;
+	int		p;
 
 	pos = vi2d(0, -r);
 	p = -r;

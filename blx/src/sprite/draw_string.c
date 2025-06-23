@@ -51,7 +51,7 @@ static inline t_draw_mode	handle_draw_mode(t_blx *app, t_color col)
 	return (m);
 }
 
-void	sprite_draw_string(t_sprite *spr, t_vi2d pos, const char * sText,
+void	sprite_draw_string(t_sprite *spr, t_vi2d pos, const char *sText,
 		t_color col)
 {
 	t_vi2d		s;

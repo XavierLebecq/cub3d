@@ -6,7 +6,7 @@
 /*   By: maiboyer <maiboyer@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/24 16:56:25 by maiboyer          #+#    #+#             */
-/*   Updated: 2025/06/23 17:51:30 by maiboyer         ###   ########.fr       */
+/*   Updated: 2025/06/23 23:29:09 by maiboyer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ void	blx_draw_rect(t_blx *ctx, t_vi2d p1, t_vi2d p2, t_color col)
 void	blx_fill_rect(t_blx *ctx, t_vi2d p1, t_vi2d p2, t_color col)
 {
 	t_vi2d	tmp;
-	int	y;
+	int		y;
 
 	if (p1.y > p2.y)
 	{

@@ -6,7 +6,7 @@
 /*   By: maiboyer <maiboyer@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/13 17:05:45 by maiboyer          #+#    #+#             */
-/*   Updated: 2025/06/23 17:43:57 by maiboyer         ###   ########.fr       */
+/*   Updated: 2025/06/23 23:27:16 by maiboyer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,15 +23,14 @@
 # include <sys/time.h>
 # include <stdbool.h>
 
-
 typedef struct s_blx		t_blx;
 
 typedef struct s_blx_app
 {
-	char *					title;
-	unsigned int     					size_x;
-	unsigned int     					size_y;
-	unsigned int     					pixel_size;
+	char					*title;
+	unsigned int			size_x;
+	unsigned int			size_y;
+	unsigned int			pixel_size;
 	void					*data;
 }							t_blx_app;
 
@@ -136,7 +135,7 @@ void						sprite_draw_onto(t_sprite *dest, t_vi2d pos,
 /// @param s the string to draw
 /// @param col  the color of the string
 void						blx_draw_string(t_blx *app, t_vi2d pos,
-								const char * s, t_color col);
+								const char *s, t_color col);
 
 static inline t_draw_mode	get_draw_mode(t_blx *app)
 {
