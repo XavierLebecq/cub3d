@@ -6,9 +6,10 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/06/07 23:15:04 by xlebecq           #+#    #+#              #
-#    Updated: 2025/06/23 22:32:05 by maiboyer         ###   ########.fr        #
+#    Updated: 2025/06/24 00:34:00 by maiboyer         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
+.SUFFIXES:
 
 NAME = cub3D
 CC = cc
@@ -19,16 +20,16 @@ HEADER_DIR = includes/
 LIBFT_DIR  = libft/
 SRCS_DIR   = srcs/
 OBJS_DIR   = .objs/
-MLX_DIR    = ./minilibx-linux
-BLX_DIR    = ./blx
+MLX_DIR    = mlx/
+BLX_DIR    = blx/
 
-LIBFT = $(LIBFT_DIR)/libft.a
-MLX = $(MLX_DIR)/libmlx.a
-BLX = $(BLX_DIR)/libblx.a
+LIBFT = $(shell realpath -m $(LIBFT_DIR)/libft.a)
+MLX =   $(shell realpath -m $(MLX_DIR)/libmlx.a )
+BLX =   $(shell realpath -m $(BLX_DIR)/libblx.a )
 
-LDLIBS = -L$(LIBFT_DIR) -lft -L$(BLX_DIR) -lblx -L$(MLX_DIR) -lmlx -lX11 -lXext -lm
+LDLIBS = -L$(LIBFT_DIR) -L$(BLX_DIR) -L$(MLX_DIR) -lblx -lmlx -lX11 -lXext -lm -lft
 
-CFLAGS += -I$(HEADER_DIR) -I$(LIBFT_DIR) -I$(BLX_DIR)/include -I./minilibx-linux
+CFLAGS += -I$(HEADER_DIR) -I$(LIBFT_DIR) -I$(BLX_DIR)/include -I$(MLX_DIR)
 
 SRC_FILES = \
        main.c
@@ -41,27 +42,38 @@ all: $(NAME)
 $(MLX_DIR):
 	git clone git@github.com:42paris/minilibx-linux.git $(MLX_DIR)
 
-$(NAME): $(OBJS) $(MLX_DIR)
-	@$(MAKE) --no-print-directory -C $(LIBFT_DIR)              libft.a
+$(MLX): $(MLX_DIR)
 	@$(MAKE) --no-print-directory -C $(MLX_DIR) -f Makefile.mk libmlx.a INC=/var/empty
+
+$(BLX):
 	@$(MAKE) --no-print-directory -C $(BLX_DIR)                libblx.a
-	$(CC) $(CFLAGS) $(OBJS) $(LDLIBS) -o $(NAME)
+	
+$(LIBFT):
+	@$(MAKE) --no-print-directory -C $(LIBFT_DIR)              libft.a
+
+$(NAME): $(MLX) $(BLX)  $(LIBFT) $(OBJS)
+	@echo " CCLD $@"
+	@$(CC) $(CFLAGS) $(OBJS) $(LDLIBS) -o $(NAME)
 
 $(OBJS_DIR)%.o: $(SRCS_DIR)%.c
 	@mkdir -p $(dir $@)
-	$(CC) $(CFLAGS) -c $< -o $@
+	@echo " CC $@"
+	@$(CC) $(CFLAGS) -c $< -o $@
+
 
 clean:
 	@$(MAKE) --no-print-directory -C $(LIBFT_DIR)              fclean 
-	@$(MAKE) --no-print-directory -C $(MLX_DIR) -f Makefile.mk clean  
+	@-$(MAKE) --no-print-directory -C $(MLX_DIR) -f Makefile.mk clean  
 	@$(MAKE) --no-print-directory -C $(BLX_DIR)                fclean 
-	$(RM) -r $(OBJS_DIR)
+	@echo " RM $(OBJS_DIR)"
+	@$(RM) -r $(OBJS_DIR)
 
 fclean: clean
-	$(RM) $(NAME)
+	@echo " RM $(NAME)"
+	@$(RM) $(NAME)
 
 re: fclean all
 
--include $(OBJS:.o=.d)
+-include $(OBJS:.o=.d) $(BLX:.a=.d) $(LIBFT:.a=.d)
 
 .PHONY: all clean fclean re

@@ -6,17 +6,16 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/11/15 18:00:37 by xlebecq           #+#    #+#              #
-#    Updated: 2025/06/23 21:54:52 by maiboyer         ###   ########.fr        #
+#    Updated: 2025/06/24 00:26:56 by maiboyer         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-NAME=libft.a
-CC=cc
-CFLAGS=-Wall -Wextra -Werror
-RM=rm -f
-LDFLAGS=-L.
-LDLIBS=-lft
-SRC= 	ft_atoi.c \
+INCLUDE_DIR = .
+SRC_DIR     = ./src
+BUILD_DIR  ?= ./build
+
+SRCS_FILES=                                                                    \
+		ft_atoi.c \
 		ft_bzero.c \
 		ft_calloc.c \
 		ft_isalnum.c \
@@ -51,43 +50,50 @@ SRC= 	ft_atoi.c \
 		ft_tolower.c \
 		ft_toupper.c
 
-SRCB =	ft_lstadd_front.c \
-		ft_lstnew.c \
-		ft_lstsize.c \
-		ft_lstdelone.c \
-		ft_lstiter.c \
-		ft_lstmap.c \
-		ft_lstclear.c \
-		ft_lstlast.c \
-		ft_lstadd_back.c
+NAME=libft.a
 
-OBJ = $(SRC:.c=.o)
+INCLUDE  = -I$(INCLUDE_DIR)
+CC       = cc
+CFLAGS   = -Wall -Wextra -Werror -MMD -MP
 
-OBJB = $(SRCB:.c=.o)
+OBJS = $(addprefix $(BUILD_DIR)/,$(SRCS_FILES:.c=.o))
+DEPS = $(addprefix $(BUILD_DIR)/,$(SRCS_FILES:.c=.d))
+SRCS = $(addprefix $(SRC_DIR)/,$(SRCS_FILES))
 
-%.o: %.c
-	$(CC) $(CFLAGS) -I libft.h -c $< -o $@
-
-$(NAME): $(OBJ)
-	ar rc $(NAME) $(OBJ)
-	ranlib $(NAME)
 
 all: $(NAME)
 
-bonus : $(OBJB)
-	ar rc $(NAME) $(OBJB)
-	ranlib $(NAME)
+$(NAME): $(OBJS) $(NAME:.a=.d)
+	@echo " AR $(NAME)"
+	@ar rcs $(NAME) $(OBJS)
 
-clean:
-	$(RM) $(OBJ) $(OBJB)
+# here is what this does: collect all the .d files contents: cat $(DEPS)
+# format them so every `file` is onto a single line: the big sed
+# makes every filepath absolute (start with an /): xargs realpath
+# sort and remove duplicate: sort -u
+# make them pretty in the .d file: xargs printf
+#
+# now we have a libft.d that tells us that every .c/.h that will trigger a
+# rebuild for the libft.a
+$(NAME:.a=.d): $(OBJ)
+	@echo "$(shell realpath $(NAME)): \\" > $@
+	@cat $(DEPS) | sed -e 's/^[^:]*: */  /;s/  / /g;s/ /\n/g;/^$$/d'| \
+	 xargs realpath | sort -u | xargs printf '%-78s\\\n' >> $@
 
-fclean: clean
-	$(RM) $(NAME)
+
+$(BUILD_DIR)/%.o: $(SRC_DIR)/%.c
+	@mkdir -p $(dir $@)
+	@echo " CC $@"
+	@$(CC) $(CFLAGS) $(INCLUDE) -c $< -o $@
 
 re: fclean all
 
-.PHONY: all clean fclean re bonus
+fclean: clean
+	@echo " RM $(NAME) $(NAME:.a=.d)"
+	@rm -rf $(NAME) $(NAME:.a=.d)
 
-so:
-	$(CC) -nostartfiles -fPIC $(CFLAGS) $(SRC) $(SRCB)
-	gcc -nostartfiles -shared -o libft.so $(OBJ) $(OBJB)
+clean: 
+	@echo " RM $(BUILD_DIR)"
+	@rm -rf $(BUILD_DIR)
+
+-include $(DEPS)
