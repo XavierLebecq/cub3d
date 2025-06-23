@@ -6,11 +6,9 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/06/07 23:15:04 by xlebecq           #+#    #+#              #
-#    Updated: 2025/06/24 00:34:00 by maiboyer         ###   ########.fr        #
+#    Updated: 2025/06/24 00:39:05 by maiboyer         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
-.SUFFIXES:
-
 NAME = cub3D
 CC = cc
 CFLAGS = -Wall -Wextra -Werror -MMD -MP
@@ -42,7 +40,10 @@ all: $(NAME)
 $(MLX_DIR):
 	git clone git@github.com:42paris/minilibx-linux.git $(MLX_DIR)
 
-$(MLX): $(MLX_DIR)
+$(MLX):
+	@if [ ! -d "$(MLX_DIR)" ]; then \
+		git clone git@github.com:42paris/minilibx-linux.git $(MLX_DIR);\
+	fi
 	@$(MAKE) --no-print-directory -C $(MLX_DIR) -f Makefile.mk libmlx.a INC=/var/empty
 
 $(BLX):
