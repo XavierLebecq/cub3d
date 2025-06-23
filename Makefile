@@ -6,7 +6,7 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/06/07 23:15:04 by xlebecq           #+#    #+#              #
-#    Updated: 2025/06/23 19:33:50 by maiboyer         ###   ########.fr        #
+#    Updated: 2025/06/23 22:02:10 by maiboyer         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -29,7 +29,6 @@ BLX = $(BLX_DIR)/libblx.a
 LDLIBS = -L$(LIBFT_DIR) -lft -L$(BLX_DIR) -lblx -L$(MLX_DIR) -lmlx -lX11 -lXext -lm
 
 CFLAGS += -I$(HEADER_DIR) -I$(LIBFT_DIR) -I$(BLX_DIR)/include -I./minilibx-linux
-CFLAGS += '-DERROR=((void)printf("ERROR HERE: " __FILE__ ":%d in %s\n", __LINE__, __func__), 1)'
 
 SRC_FILES = \
        main.c
@@ -37,28 +36,25 @@ SRC_FILES = \
 SRCS = $(addprefix $(SRCS_DIR), $(SRC_FILES))
 OBJS = $(addprefix $(OBJS_DIR), $(SRC_FILES:.c=.o))
 
-all: $(LIBFT) $(MLX) $(BLX) $(NAME)
+all: $(NAME)
 
-$(LIBFT):
-	$(MAKE) -C $(LIBFT_DIR)
+$(MLX_DIR):
+	git clone git@github.com:42paris/minilibx-linux.git $(MLX_DIR)
 
-$(MLX):
-	$(MAKE) -C $(MLX_DIR)
-
-$(BLX):
-	$(MAKE) -C $(BLX_DIR)
-
-$(NAME): $(OBJS)
+$(NAME): $(OBJS) $(MLX_DIR)
+	@$(MAKE) --no-print-directory -C $(LIBFT_DIR)              libft.a
+	@$(MAKE) --no-print-directory -C $(MLX_DIR) -f Makefile.mk libmlx.a INC=/var/empty
+	@$(MAKE) --no-print-directory -C $(BLX_DIR)                libblx.a
 	$(CC) $(CFLAGS) $(OBJS) $(LDLIBS) -o $(NAME)
 
 $(OBJS_DIR)%.o: $(SRCS_DIR)%.c
-	mkdir -p $(dir $@)
+	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	$(MAKE) fclean -C $(LIBFT_DIR)
-	$(MAKE) clean -C $(MLX_DIR)
-	$(MAKE) fclean -C $(BLX_DIR)
+	@$(MAKE) --no-print-directory -C $(LIBFT_DIR)              fclean 
+	@$(MAKE) --no-print-directory -C $(MLX_DIR) -f Makefile.mk clean  
+	@$(MAKE) --no-print-directory -C $(BLX_DIR)                fclean 
 	$(RM) -r $(OBJS_DIR)
 
 fclean: clean

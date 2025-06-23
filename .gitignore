@@ -7,3 +7,6 @@
 *.d
 *.a
 compile_commands.json
+flake.nix
+flake.lock
+.envrc

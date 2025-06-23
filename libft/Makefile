@@ -6,17 +6,17 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/11/15 18:00:37 by xlebecq           #+#    #+#              #
-#    Updated: 2023/12/11 16:59:23 by xlebecq          ###   ########.fr        #
+#    Updated: 2025/06/23 21:54:52 by maiboyer         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME=libft.a
-CC=clang
+CC=cc
 CFLAGS=-Wall -Wextra -Werror
 RM=rm -f
 LDFLAGS=-L.
 LDLIBS=-lft
-SRC= 		ft_atoi.c \
+SRC= 	ft_atoi.c \
 		ft_bzero.c \
 		ft_calloc.c \
 		ft_isalnum.c \
@@ -51,7 +51,7 @@ SRC= 		ft_atoi.c \
 		ft_tolower.c \
 		ft_toupper.c
 
-SRCB =		ft_lstadd_front.c \
+SRCB =	ft_lstadd_front.c \
 		ft_lstnew.c \
 		ft_lstsize.c \
 		ft_lstdelone.c \
