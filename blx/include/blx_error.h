@@ -6,7 +6,7 @@
 /*   By: maiboyer <maiboyer@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/23 17:43:42 by maiboyer          #+#    #+#             */
-/*   Updated: 2025/06/23 17:57:03 by maiboyer         ###   ########.fr       */
+/*   Updated: 2025/06/23 19:31:21 by maiboyer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,8 @@
 typedef bool t_error;
 #ifndef ERROR
 #define ERROR 1
+#else
+#include <stdio.h>
 #endif
 #ifndef NO_ERROR
 #define NO_ERROR 0

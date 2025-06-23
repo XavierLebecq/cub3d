@@ -6,7 +6,7 @@
 /*   By: maiboyer <maiboyer@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/14 18:01:06 by maiboyer          #+#    #+#             */
-/*   Updated: 2025/06/23 17:47:04 by maiboyer         ###   ########.fr       */
+/*   Updated: 2025/06/23 19:29:52 by maiboyer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,6 +48,7 @@ t_error	blx_initialize(t_run_function func, t_free_function free_fn, \
 			blx_sprite_free(ctx->_data.screen), \
 			blx_sprite_free(ctx->_data.font), mlx_destroy_display(ctx->mlx),
 			free(ctx->mlx), ERROR);
+	printf("NO)ERROR\n");
 	return (NO_ERROR);
 }
 

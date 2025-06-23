@@ -6,7 +6,7 @@
 #    By: maiboyer <maiboyer@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/06/23 17:00:51 by maiboyer          #+#    #+#              #
-#    Updated: 2025/06/23 17:56:26 by maiboyer         ###   ########.fr        #
+#    Updated: 2025/06/23 19:31:02 by maiboyer         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -42,6 +42,7 @@ NAME=libblx.a
 INCLUDE  = -I$(INCLUDE_DIR) -I$(MLX_DIR)
 CC       = cc
 CFLAGS   = -Wall -Wextra -Werror -MMD -MP
+CFLAGS += '-DERROR=((void)printf("ERROR HERE: " __FILE__ ":%d in %s\n", __LINE__, __func__), 1)'
 
 OBJS = $(addprefix $(BUILD_DIR)/,$(SRCS_FILES:.c=.o))
 DEPS = $(addprefix $(BUILD_DIR)/,$(SRCS_FILES:.c=.d))
