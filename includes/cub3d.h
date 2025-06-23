@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/08 15:04:22 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/06/08 18:13:41 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/06/23 18:01:43 by maiboyer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 # define CUB3D_H
 
 # include "libft.h"
+# include "blx.h"
 # include <stdio.h>
 
 #endif

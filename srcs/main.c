@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/08 14:34:15 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/06/08 18:13:02 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/06/23 18:26:22 by maiboyer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,12 +14,5 @@
 
 int main()
 {
-	char 	*str;
-	int	nbr;
-
-	str = "42";
-	nbr = ft_atoi(str);
-	printf("%d\n", nbr);
-	return (0);
-	printf("test\n");
+	printf("banane\n");
 }
