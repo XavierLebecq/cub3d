@@ -6,7 +6,7 @@
 /*   By: maiboyer <maiboyer@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/23 16:37:09 by maiboyer          #+#    #+#             */
-/*   Updated: 2025/06/24 15:56:49 by maiboyer         ###   ########.fr       */
+/*   Updated: 2025/06/24 16:06:25 by maiboyer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,7 +88,7 @@ char **get_all_lines(const char *file) {
   line = get_next_line(fd);
   while (line) {
     line_trimmed = ft_strtrim_end(line, " \r\t\n\v\f");
-	free(line);
+    free(line);
     if (!line_trimmed)
       return (close(fd), NULL);
     line = line_trimmed;
@@ -102,10 +102,19 @@ char **get_all_lines(const char *file) {
 }
 
 t_map *parse_map(const char *mapfile) {
-  // char **all_lines;
+  char **all_lines;
+  t_map *map;
 
   if (!mapfile)
     return (NULL);
+  all_lines = get_all_lines(mapfile);
+  if (!all_lines)
+    return (NULL);
+  map = ft_calloc(1, sizeof(*map));
+  if (!map)
+    return (free_tab(all_lines), NULL);
+  map->col_ceil = -1;
+  map->col_floor = -1;
 
-  return NULL;
+  return map;
 }
