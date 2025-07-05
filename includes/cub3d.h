@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/08 15:04:22 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/07/05 19:27:07 by maiboyer         ###   ########.fr       */
+/*   Updated: 2025/07/05 23:11:01 by maiboyer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,15 @@
 #include "blx_vec2.h"
 #include "libft.h"
 #include <stdio.h>
+
+
+# if BONUS
+#  define MAP_CHARS "10 NSWED"
+# else
+#  define MAP_CHARS "10 NSWE"
+# endif
+
+# define PI 3.1415f
 
 // w: width of the map
 // h: height of the map
@@ -72,5 +81,21 @@ int get_tabsize(char **tab_in);
 // file: parsing/tab.c
 // free a null-terminated chartab
 void free_tab(char **tab);
+
+
+bool	parse_metadata_line(t_map *map, char *line, int i);
+bool	parse_color(t_map *map, char *line, int i);
+bool	parse_color_inner(t_map *map, char *col_str, int i, t_color *out);
+bool	parse_texture(t_map *map, char *line, int i);
+bool	parse_metadata(t_map *map, char **lines);
+
+
+bool	map_err(const char *name, int line, const char *msg);
+bool	metadata_is_color(char *line);
+bool	metadata_is_texture(char *line);
+double	_get_angle(char tile);
+bool	str_is_only_charset(const char *s, const char *charset);
+
+bool	parse_map_map(t_map *map, char **lines, int i);
 
 #endif

@@ -6,7 +6,7 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/06/07 23:15:04 by xlebecq           #+#    #+#              #
-#    Updated: 2025/07/05 19:13:59 by maiboyer         ###   ########.fr        #
+#    Updated: 2025/07/05 23:13:17 by maiboyer         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 NAME = cub3D
@@ -33,10 +33,13 @@ CFLAGS += -g3
 SRC_FILES = \
        main.c \
        parsing/parsing.c \
+       parsing/map_part.c \
+       parsing/utils.c \
+       parsing/metadata.c \
        parsing/free_map.c \
        parsing/tab.c \
        parsing/gnl/gnl.c \
-       parsing/gnl/gnl2.c
+       parsing/gnl/gnl2.c \
 
 SRCS = $(addprefix $(SRCS_DIR), $(SRC_FILES))
 OBJS = $(addprefix $(OBJS_DIR), $(SRC_FILES:.c=.o))
