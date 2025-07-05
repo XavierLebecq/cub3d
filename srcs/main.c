@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/08 14:34:15 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/06/24 15:51:05 by maiboyer         ###   ########.fr       */
+/*   Updated: 2025/07/05 22:27:36 by maiboyer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,21 +33,24 @@ int main(int argc, char **argv) {
   (void)(argc--, argv++);
   (void)(argc);
 
-  char **tab = get_all_lines(argv[0]);
-  if (tab == NULL) {
-    printf("Error: failed to parse map `%s`\n", argv[0]);
-    return (1);
-  }
-  int i = 0;
-  while (tab[i]) {
-    printf("%s\n", tab[i]);
-    i++;
-  }
-  i = 0;
-  while (tab[i])
-    free(tab[i++]);
-  free(tab);
+  t_map *map = parse_map(argv[0]);
+  if (!map)
+    return (printf("Failed to parse map '%s'\n", argv[0]), 1);
 
+  printf("C %d,%d,%d\n", map->col_ceil.r, map->col_ceil.g, map->col_ceil.b);
+  printf("F %d,%d,%d\n", map->col_floor.r, map->col_floor.g, map->col_floor.b);
+  printf("NO '%s'\n", map->tex_no);
+  printf("SO '%s'\n", map->tex_so);
+  printf("WE '%s'\n", map->tex_we);
+  printf("EA '%s'\n", map->tex_ea);
+  printf("\n");
+  for (int i = 0; map->data[i]; i++) {
+    printf("'%s'\n", map->data[i]);
+  }
+  printf("\n");
+  printf("POS => (%f, %f)\n", map->pos.x, map->pos.y);
+  printf("ANG => %f\n", map->angle);
+  free_map(map);
   return 0;
 
   data.data = NULL;

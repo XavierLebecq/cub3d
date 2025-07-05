@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/08 15:04:22 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/06/24 14:46:59 by maiboyer         ###   ########.fr       */
+/*   Updated: 2025/07/05 19:27:07 by maiboyer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 #define CUB3D_H
 
 #include "blx.h"
+#include "blx_vec2.h"
 #include "libft.h"
 #include <stdio.h>
 
@@ -30,8 +31,11 @@ typedef struct s_map {
   char *tex_so;
   char *tex_ea;
   char *tex_we;
-  int col_ceil;
-  int col_floor;
+  t_color col_ceil;
+  t_color col_floor;
+  char *filename;
+  t_vf2d pos;
+  double angle;
 } t_map;
 
 /// return `tile` if inbounds, otherwise 0
@@ -44,7 +48,29 @@ void set_tile_at(t_map *map, int x, int y, char new_tile);
 
 /// can take NULL
 void free_map(t_map *map);
+
 /// return NULL on error
 t_map *parse_map(const char *mapfile);
+
+// file: parsing/tab.c
+// duplicate a null-terminated chartab using strdup on every element
+char **dup_tab(char **tab);
+
+// file: parsing/tab.c
+// add an element to a null-terminated chartab of size `size_in`
+// size_in will be updated if the tab is reallocated to fit more data
+char **add_tab(char **tab_in, int *size_in, char *data);
+
+// file: parsing/tab.c
+// reallocated a null-terminated chartab of size size_in
+char **realloc_tab(char **tab_in, int size_in, int size_out);
+
+// file: parsing/tab.c
+// get the size of a null-terminated chartab
+int get_tabsize(char **tab_in);
+
+// file: parsing/tab.c
+// free a null-terminated chartab
+void free_tab(char **tab);
 
 #endif
