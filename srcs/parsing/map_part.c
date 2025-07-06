@@ -6,11 +6,13 @@
 /*   By: maiboyer <maiboyer@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/05 23:10:02 by maiboyer          #+#    #+#             */
-/*   Updated: 2025/07/05 23:12:41 by maiboyer         ###   ########.fr       */
+/*   Updated: 2025/07/06 15:12:26 by maiboyer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
+
+static bool	parse_map_map_inner(t_map *map, char **line, int i, int j);
 
 bool	parse_map_map(t_map *map, char **lines, int i)
 {
@@ -36,6 +38,13 @@ bool	parse_map_map(t_map *map, char **lines, int i)
 			}
 		}
 	}
+	return (parse_map_map_inner(map, lines, i, k));
+}
+
+static bool	parse_map_map_inner(t_map *map, char **lines, int i, int j)
+{
+	int	k;
+
 	map->data = ft_calloc(sizeof(char *), j + 1);
 	if (!map->data)
 		return (map_err(map->filename, i + j, "Allocation error"));

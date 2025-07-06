@@ -6,7 +6,7 @@
 /*   By: maiboyer <maiboyer@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/23 16:37:09 by maiboyer          #+#    #+#             */
-/*   Updated: 2025/07/05 23:10:42 by maiboyer         ###   ########.fr       */
+/*   Updated: 2025/07/06 15:17:48 by maiboyer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,20 @@
 
 char	*str_trim_end(const char *str, const char *charset);
 bool	parse_map_check_all(t_map *map);
+
+static t_map	*parse_map_bis(t_map *map, char **all_lines, char *filename)
+{
+	map->col_ceil = new_color_with_alpha(0, 0, 0, 0xFF);
+	map->col_floor = new_color_with_alpha(0, 0, 0, 0xFF);
+	map->pos = (t_vf2d){-1.f, -1.f};
+	map->filename = filename;
+	if (!parse_metadata(map, all_lines))
+		return (free_tab(all_lines), free_map(map), NULL);
+	free_tab(all_lines);
+	if (!parse_map_check_all(map))
+		return (free_map(map), NULL);
+	return (map);
+}
 
 char	**get_all_lines(const char *file)
 {
@@ -40,17 +54,14 @@ char	**get_all_lines(const char *file)
 	while (line)
 	{
 		line_trimmed = ft_strtrim_end(line, " \r\t\n\v\f");
-		free(line);
-		if (!line_trimmed)
+		if (free(line), !line_trimmed)
 			return (close(fd), NULL);
-		line = line_trimmed;
-		all_lines = add_tab(all_lines, &all_lines_size, line);
+		all_lines = add_tab(all_lines, &all_lines_size, line_trimmed);
 		if (!all_lines)
-			return (close(fd), free(line), NULL);
+			return (close(fd), free(line_trimmed), NULL);
 		line = get_next_line(fd);
 	}
-	close(fd);
-	return (all_lines);
+	return (close(fd), all_lines);
 }
 
 t_map	*parse_map(const char *mapfile)
@@ -70,16 +81,7 @@ t_map	*parse_map(const char *mapfile)
 	map = ft_calloc(1, sizeof(*map));
 	if (!map)
 		return (free(filename), free_tab(all_lines), NULL);
-	map->col_ceil = new_color_with_alpha(0, 0, 0, 0xFF);
-	map->col_floor = new_color_with_alpha(0, 0, 0, 0xFF);
-	map->pos = (t_vf2d){-1.f, -1.f};
-	map->filename = filename;
-	if (!parse_metadata(map, all_lines))
-		return (free_tab(all_lines), free_map(map), NULL);
-	free_tab(all_lines);
-	if (!parse_map_check_all(map))
-		return (free_map(map), NULL);
-	return (map);
+	return (parse_map_bis(map, all_lines, filename));
 }
 
 bool	parse_map_check_all(t_map *map)

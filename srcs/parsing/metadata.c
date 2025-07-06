@@ -6,7 +6,7 @@
 /*   By: maiboyer <maiboyer@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/05 23:05:28 by maiboyer          #+#    #+#             */
-/*   Updated: 2025/07/05 23:07:19 by maiboyer         ###   ########.fr       */
+/*   Updated: 2025/07/06 15:38:35 by maiboyer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,74 +58,6 @@ bool	parse_texture(t_map *map, char *line, int i)
 	if (!*slot)
 		return (map_err(map->filename, i, "Allocation failure"));
 	return (true);
-}
-
-bool	parse_color_inner(t_map *map, char *col_str, int i, t_color *out)
-{
-	char	colors[3][4];
-	int		col_idx;
-	int		incol_idx;
-	char	*next_comma;
-	int		cint[3];
-
-	if (!map || !col_str || !out)
-		return (false);
-	ft_bzero(colors, sizeof(colors));
-	col_idx = -1;
-	while (++col_idx < 3)
-	{
-		while (ft_isspace(*col_str))
-			col_str++;
-		next_comma = ft_strchr(col_str, ',');
-		if (next_comma == NULL)
-			next_comma = ft_strchr(col_str, 0);
-		incol_idx = -1;
-		while (++incol_idx < 3 && ft_isdigit(*col_str))
-			colors[col_idx][incol_idx] = *(col_str++);
-		while (col_str < next_comma)
-			if (!ft_isspace(*(col_str++)))
-				return (map_err(map->filename, i, "Invalid color format"));
-		col_str = next_comma + (*next_comma == ',');
-	}
-	if (*col_str)
-		return (map_err(map->filename, i, \
-				"Invalid color format (too many characters)"));
-	if (!colors[0][0] || !colors[1][0] || !colors[2][0])
-		return (map_err(map->filename, i, \
-				"Invalid color format (missing components)"));
-	if (col_str[0] == 0 && col_str[-1] == ',')
-		return (map_err(map->filename, i, \
-				"Invalid color format (extra comma)"));
-	cint[0] = ft_atoi(colors[0]);
-	cint[1] = ft_atoi(colors[1]);
-	cint[2] = ft_atoi(colors[2]);
-	if (cint[0] > 255 || cint[1] > 255 || cint[2] > 255)
-		return (map_err(map->filename, i, \
-				"Invalid color format (out of range)"));
-	*out = new_color(cint[0], cint[1], cint[2]);
-	return (true);
-}
-
-bool	parse_color(t_map *map, char *line, int i)
-{
-	int		j;
-	t_color	*slot;
-
-	if (map == NULL || line == NULL)
-		return (false);
-	slot = NULL;
-	if (line[0] == 'C')
-		slot = &map->col_ceil;
-	if (line[0] == 'F')
-		slot = &map->col_floor;
-	if (slot == NULL)
-		return (map_err(map->filename, i, "Unknown directive for color"));
-	if (slot->a != 0xFF)
-		return (map_err(map->filename, i, "Duplicate color"));
-	j = 1;
-	while (ft_isspace(line[j]))
-		j++;
-	return (parse_color_inner(map, &line[j], i, slot));
 }
 
 bool	parse_metadata_line(t_map *map, char *line, int i)

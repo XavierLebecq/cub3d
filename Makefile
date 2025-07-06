@@ -6,7 +6,7 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/06/07 23:15:04 by xlebecq           #+#    #+#              #
-#    Updated: 2025/07/05 23:13:17 by maiboyer         ###   ########.fr        #
+#    Updated: 2025/07/06 15:39:20 by maiboyer         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 NAME = cub3D
@@ -30,16 +30,17 @@ LDLIBS = -L$(LIBFT_DIR) -L$(BLX_DIR) -L$(MLX_DIR) -lblx -lmlx -lX11 -lXext -lm -
 CFLAGS += -I$(HEADER_DIR) -I$(LIBFT_DIR) -I$(BLX_DIR)/include -I$(MLX_DIR)
 CFLAGS += -g3
 
-SRC_FILES = \
-       main.c \
-       parsing/parsing.c \
-       parsing/map_part.c \
-       parsing/utils.c \
-       parsing/metadata.c \
+SRC_FILES =               \
+       main.c             \
+	   parsing/color.c    \
        parsing/free_map.c \
-       parsing/tab.c \
-       parsing/gnl/gnl.c \
+       parsing/gnl/gnl.c  \
        parsing/gnl/gnl2.c \
+       parsing/map_part.c \
+       parsing/metadata.c \
+       parsing/parsing.c  \
+       parsing/tab.c      \
+       parsing/utils.c    \
 
 SRCS = $(addprefix $(SRCS_DIR), $(SRC_FILES))
 OBJS = $(addprefix $(OBJS_DIR), $(SRC_FILES:.c=.o))
