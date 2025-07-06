@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/08 15:04:22 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/07/05 23:11:01 by maiboyer         ###   ########.fr       */
+/*   Updated: 2025/07/06 18:24:32 by maiboyer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,7 +85,6 @@ void free_tab(char **tab);
 
 bool	parse_metadata_line(t_map *map, char *line, int i);
 bool	parse_color(t_map *map, char *line, int i);
-bool	parse_color_inner(t_map *map, char *col_str, int i, t_color *out);
 bool	parse_texture(t_map *map, char *line, int i);
 bool	parse_metadata(t_map *map, char **lines);
 

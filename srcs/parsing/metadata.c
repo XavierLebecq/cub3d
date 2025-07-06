@@ -6,13 +6,19 @@
 /*   By: maiboyer <maiboyer@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/05 23:05:28 by maiboyer          #+#    #+#             */
-/*   Updated: 2025/07/06 15:38:35 by maiboyer         ###   ########.fr       */
+/*   Updated: 2025/07/06 18:41:22 by maiboyer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
 // return true on success
+//
+// on every line: if the line is only chars that are valid for the map part
+// 		-> stop everything and handle the map part
+// otherwise it must be a metadata line, try an parse it.
+// if we arrived at the last line here, it means we never tried to parse the 
+// map part, meaning it is an error
 bool	parse_metadata(t_map *map, char **lines)
 {
 	int	i;
@@ -31,6 +37,13 @@ bool	parse_metadata(t_map *map, char **lines)
 	return (map_err(map->filename, i, "Found EOF while map not fully parsed"));
 }
 
+// for texture, we want to know which texture we want to store
+// if we don't find which one -> error
+// if the texture we want to store was already set -> error
+// 
+// then remove the whitespace from the texture path in front, and dup it
+// store that.
+// voila :)
 bool	parse_texture(t_map *map, char *line, int i)
 {
 	int		j;
@@ -60,6 +73,9 @@ bool	parse_texture(t_map *map, char *line, int i)
 	return (true);
 }
 
+// here: if the line is possibly a color: try to parse a color
+//       if the line is possibly a texture: try to parse a texture
+//       otherwise -> error
 bool	parse_metadata_line(t_map *map, char *line, int i)
 {
 	if (!line)

@@ -6,7 +6,7 @@
 /*   By: maiboyer <maiboyer@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/23 16:37:09 by maiboyer          #+#    #+#             */
-/*   Updated: 2025/07/06 15:17:48 by maiboyer         ###   ########.fr       */
+/*   Updated: 2025/07/06 18:40:24 by maiboyer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@
 char	*str_trim_end(const char *str, const char *charset);
 bool	parse_map_check_all(t_map *map);
 
-static t_map	*parse_map_bis(t_map *map, char **all_lines, char *filename)
+static t_map	*parse_map_inner(t_map *map, char **all_lines, char *filename)
 {
 	map->col_ceil = new_color_with_alpha(0, 0, 0, 0xFF);
 	map->col_floor = new_color_with_alpha(0, 0, 0, 0xFF);
@@ -35,7 +35,7 @@ static t_map	*parse_map_bis(t_map *map, char **all_lines, char *filename)
 	return (map);
 }
 
-char	**get_all_lines(const char *file)
+static char	**get_all_lines(const char *file)
 {
 	char	**all_lines;
 	int		all_lines_size;
@@ -81,7 +81,7 @@ t_map	*parse_map(const char *mapfile)
 	map = ft_calloc(1, sizeof(*map));
 	if (!map)
 		return (free(filename), free_tab(all_lines), NULL);
-	return (parse_map_bis(map, all_lines, filename));
+	return (parse_map_inner(map, all_lines, filename));
 }
 
 bool	parse_map_check_all(t_map *map)

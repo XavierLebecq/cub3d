@@ -6,7 +6,7 @@
 /*   By: maiboyer <maiboyer@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/06 15:38:20 by maiboyer          #+#    #+#             */
-/*   Updated: 2025/07/06 15:38:49 by maiboyer         ###   ########.fr       */
+/*   Updated: 2025/07/06 18:41:11 by maiboyer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,23 @@ struct	s_color_args {
 	int		idxs[2];
 };
 
+// in this function we do:
+//
+// we check that the line has been finished (aka no remaining stuff)
+// that every color has a least a single digit inside it (no `,,`)
+// that the line is indeed at the end, we don't have a trailing comma
+// 	-> "F 1,1,1,"  NOT OK
+// 	-> "F 1,1,,"   NOT OK
+// 	-> "F 1,1,"    NOT OK
+// 	-> "F 1,,1,1"  NOT OK
+// 	-> "F 1,1,1 1" NOT OK
+//
+// 	after these checks we check that the numbers are between 0-255
+// 	by converting to ints, than checking.
+// 	since the strings are only 3 digits, we don't have to care about
+// 	overflowing past INT_MAX and INT_MAX + 255
+//
+// 	if every check is good, then voila we create the new colors
 static bool	_parse_color_end(struct s_color_args args, t_color *out)
 {
 	int		cint[3];
@@ -44,7 +61,23 @@ static bool	_parse_color_end(struct s_color_args args, t_color *out)
 	return (*out = new_color(cint[0], cint[1], cint[2]), true);
 }
 
-bool	parse_color_inner(t_map *map, char *col_str, int i, t_color *out)
+// in this function we do:
+//
+// for every color components (r,g,b):
+// 	- skip every spaces before
+// 	- get the next ',' or the end of the string
+// 	- extract at most 3 digit from the string
+// 	- verify that until the next comma, there are only whitespaces
+//
+// 	this means that we have three strings now, of at most 3 chars that 
+// 	reprensent digits
+// 	basically we have: 
+// 		a.colors[0] == "rrr", a.colors[1] = "ggg", a.colors[2] = "bbb"
+// 	in the next function we pass: 
+// 		these strings
+// 		the modified input string (modified as in we moved forward into it)
+// 	we now call parse_color_end with these argument (and the slot pointer)
+static bool	_parse_color_inner(t_map *map, char *col_str, int i, t_color *out)
 {
 	struct s_color_args	a;
 
@@ -73,6 +106,14 @@ bool	parse_color_inner(t_map *map, char *col_str, int i, t_color *out)
 	return (_parse_color_end(a, out));
 }
 
+// in this function we do:
+// - find which color we want to set (line[0] == 'C' | |line[0] == 'F')
+// - check if the color we want to set wasn't already set (slot->a != 0xFF)
+// - we skip the whitespace that are between the color selector ('C'||'F') 
+// 		and the actual colors 'rrr,ggg,bbb'
+// - we go to parse_color_inner with: 
+// 		&line[j] == the start of the color description
+// 		slot == a pointer to where the color should be stored
 bool	parse_color(t_map *map, char *line, int i)
 {
 	int		j;
@@ -92,5 +133,5 @@ bool	parse_color(t_map *map, char *line, int i)
 	j = 1;
 	while (ft_isspace(line[j]))
 		j++;
-	return (parse_color_inner(map, &line[j], i, slot));
+	return (_parse_color_inner(map, &line[j], i, slot));
 }
