@@ -6,7 +6,7 @@
 /*   By: maiboyer <maiboyer@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/23 16:37:09 by maiboyer          #+#    #+#             */
-/*   Updated: 2025/07/06 18:40:24 by maiboyer         ###   ########.fr       */
+/*   Updated: 2025/07/23 17:36:47 by maiboyer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,9 @@
 #include <fcntl.h>
 
 char	*str_trim_end(const char *str, const char *charset);
+bool	str_has_suffix(const char *str, const char *suffix);
 bool	parse_map_check_all(t_map *map);
+bool	is_map_open(t_map *map);
 
 static t_map	*parse_map_inner(t_map *map, char **all_lines, char *filename)
 {
@@ -30,7 +32,7 @@ static t_map	*parse_map_inner(t_map *map, char **all_lines, char *filename)
 	if (!parse_metadata(map, all_lines))
 		return (free_tab(all_lines), free_map(map), NULL);
 	free_tab(all_lines);
-	if (!parse_map_check_all(map))
+	if (!is_map_open(map))
 		return (free_map(map), NULL);
 	return (map);
 }
@@ -72,6 +74,8 @@ t_map	*parse_map(const char *mapfile)
 
 	if (!mapfile)
 		return (NULL);
+	if (!str_has_suffix(mapfile, ".cub"))
+		return (map_err(mapfile, 0, "map file doesn't end in .cub"), NULL);
 	filename = ft_strdup(mapfile);
 	if (!filename)
 		return (NULL);
@@ -82,10 +86,4 @@ t_map	*parse_map(const char *mapfile)
 	if (!map)
 		return (free(filename), free_tab(all_lines), NULL);
 	return (parse_map_inner(map, all_lines, filename));
-}
-
-bool	parse_map_check_all(t_map *map)
-{
-	(void)(map);
-	return (true);
 }
