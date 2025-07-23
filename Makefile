@@ -6,7 +6,7 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/06/07 23:15:04 by xlebecq           #+#    #+#              #
-#    Updated: 2025/07/23 17:26:21 by maiboyer         ###   ########.fr        #
+#    Updated: 2025/07/23 17:56:28 by maiboyer         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 NAME = cub3D
@@ -31,9 +31,13 @@ CFLAGS += -I$(HEADER_DIR) -I$(LIBFT_DIR) -I$(BLX_DIR)/include -I$(MLX_DIR)
 CFLAGS += -g3
 
 SRC_FILES =                      \
+       loop.c                    \
        main.c                    \
+       draw_2d/draw2d.c         \
+       movement/collision.c      \
+       movement/input.c          \
+       movement/mouse.c          \
        parsing/color.c           \
-       parsing/str_has_prefix.c  \
        parsing/flood_fill.c      \
        parsing/free_map.c        \
        parsing/gnl/gnl.c         \
@@ -42,6 +46,7 @@ SRC_FILES =                      \
        parsing/map_utils.c       \
        parsing/metadata.c        \
        parsing/parsing.c         \
+       parsing/str_has_prefix.c  \
        parsing/tab.c             \
        parsing/utils.c           \
 

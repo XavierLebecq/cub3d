@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/08 15:04:22 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/07/06 18:24:32 by maiboyer         ###   ########.fr       */
+/*   Updated: 2025/07/23 18:02:33 by maiboyer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,18 +14,27 @@
 #define CUB3D_H
 
 #include "blx.h"
+#include "blx_sprite.h"
 #include "blx_vec2.h"
 #include "libft.h"
 #include <stdio.h>
 
 
 # if BONUS
+# undef BONUS
+# define BONUS 1
 #  define MAP_CHARS "10 NSWED"
 # else
+# define BONUS 0
 #  define MAP_CHARS "10 NSWE"
 # endif
 
 # define PI 3.1415f
+# define CELLSIZE 30
+# define PLAYERSIZE 0.2f
+# define INC PLAYERSIZE * 1.1f
+# define SPEED 5
+# define ROTATE_SPEED 2 * PI
 
 // w: width of the map
 // h: height of the map
@@ -46,6 +55,18 @@ typedef struct s_map {
   t_vf2d pos;
   double angle;
 } t_map;
+
+typedef struct s_game {
+	t_map		*map;
+	t_sprite	tex_no;
+	t_sprite	tex_so;
+	t_sprite	tex_ea;
+	t_sprite	tex_we;
+	t_vf2d		new_pos;
+	double		fov;
+	double		timer;
+	bool		mouse_enable;
+} t_game;
 
 /// return `tile` if inbounds, otherwise 0
 /// can take NULL from map, and will return 0
