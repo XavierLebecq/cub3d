@@ -1,0 +1,13 @@
+/cub3D
+/cub3D_bonus
+/.objs
+/blx/build/
+/blx/.cache
+*.o
+*.d
+*.a
+compile_commands.json
+flake.nix
+flake.lock
+.envrc
+/mlx
