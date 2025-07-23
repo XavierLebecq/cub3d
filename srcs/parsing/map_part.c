@@ -6,7 +6,7 @@
 /*   By: maiboyer <maiboyer@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/05 23:10:02 by maiboyer          #+#    #+#             */
-/*   Updated: 2025/07/06 18:33:54 by maiboyer         ###   ########.fr       */
+/*   Updated: 2025/07/23 17:36:26 by maiboyer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,8 +56,11 @@ bool	parse_map_map(t_map *map, char **lines, int i)
 				lines[j][k] = '0';
 			}
 		}
+		if (k > map->w)
+			map->w = k;
 	}
-	return (parse_map_map_inner(map, lines, i, k));
+	map->h = j;
+	return (parse_map_map_inner(map, lines, i, j));
 }
 
 // this function will just copy the map lines that are from the file 
@@ -72,9 +75,10 @@ static bool	parse_map_map_inner(t_map *map, char **lines, int i, int j)
 	k = -1;
 	while (++k < j)
 	{
-		map->data[k] = ft_strdup(lines[k]);
+		map->data[k] = ft_calloc(1, map->w + 1);
 		if (!map->data[k])
 			return (map_err(map->filename, i + j, "Allocation error"));
+		ft_strlcpy(map->data[k], lines[k], map->w + 1);
 	}
 	return (true);
 }
