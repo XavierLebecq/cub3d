@@ -6,7 +6,7 @@
 /*   By: maiboyer <maiboyer@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/23 16:51:29 by maiboyer          #+#    #+#             */
-/*   Updated: 2025/07/23 17:18:21 by maiboyer         ###   ########.fr       */
+/*   Updated: 2025/07/23 18:14:23 by maiboyer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ void	reset_map(t_map *map)
 	int		x;
 	int		y;
 	char	tile;
-	
+
 	y = -1;
 	while (++y < map->h)
 	{
@@ -30,10 +30,10 @@ void	reset_map(t_map *map)
 				set_tile_at(map, x, y, -tile);
 		}
 	}
-
 }
 
-void	flood_fill(t_map *map, int x, int y, bool *is_open) {
+void	flood_fill(t_map *map, int x, int y, bool *is_open)
+{
 	char	tile;
 
 	tile = get_tile_at(map, x, y);

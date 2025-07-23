@@ -6,13 +6,20 @@
 /*   By: maiboyer <maiboyer@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/05 23:10:02 by maiboyer          #+#    #+#             */
-/*   Updated: 2025/07/23 17:36:26 by maiboyer         ###   ########.fr       */
+/*   Updated: 2025/07/23 18:12:33 by maiboyer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
 static bool	parse_map_map_inner(t_map *map, char **line, int i, int j);
+
+int	int_max(int lhs, int rhs)
+{
+	if (lhs < rhs)
+		return (rhs);
+	return (lhs);
+}
 
 // this function will parse the map part of the map
 // aka the '1' and '0' that represent the playable area
@@ -49,18 +56,15 @@ bool	parse_map_map(t_map *map, char **lines, int i)
 			if (ft_strchr("NSWE", lines[j][k]) != NULL)
 			{
 				if (map->pos.x != -1.f)
-					return (map_err(map->filename, i + j, \
-						"Duplicate player position"));
-				map->pos = vf2d((double)j + 0.5, (double)k + 0.5);
+					return (map_err(map->filename, i + j, "Duplicate player"));
+				map->pos = vf2d((double)k + 0.5, (double)j + 0.5);
 				map->angle = _get_angle(lines[j][k]);
 				lines[j][k] = '0';
 			}
 		}
-		if (k > map->w)
-			map->w = k;
+		map->w = int_max(k, map->w);
 	}
-	map->h = j;
-	return (parse_map_map_inner(map, lines, i, j));
+	return (map->h = j, parse_map_map_inner(map, lines, i, j));
 }
 
 // this function will just copy the map lines that are from the file 

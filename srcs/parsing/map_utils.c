@@ -6,24 +6,26 @@
 /*   By: maiboyer <maiboyer@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/23 17:01:19 by maiboyer          #+#    #+#             */
-/*   Updated: 2025/07/23 17:35:10 by maiboyer         ###   ########.fr       */
+/*   Updated: 2025/07/23 18:13:09 by maiboyer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-char	get_tile_at(t_map *map, int x, int y) {
+char	get_tile_at(t_map *map, int x, int y)
+{
 	if ((y >= map->h || y < 0) || (x >= map->w || x < 0))
-		return 0;
+		return (0);
 	if (!map->data[y])
-		return 0;
+		return (0);
 	return (map->data[y][x]);
 }
 
-void set_tile_at(t_map *map, int x, int y, char tile) {
+void	set_tile_at(t_map *map, int x, int y, char tile)
+{
 	if ((y >= map->h || y < 0) || (x >= map->w || x < 0))
-		return;
+		return ;
 	if (!map->data[y])
-		return;
+		return ;
 	map->data[y][x] = tile;
 }
