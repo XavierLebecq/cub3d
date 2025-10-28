@@ -19,7 +19,10 @@
 
 
 bool game_loop(t_blx *ctx);
-void free_func(t_blx_app data) { (void)(data); }
+void free_func(t_blx_app data)
+{ 
+  free_map(((t_game*)data.data)->map);
+}
 
 char **get_all_lines(const char *file);
 
@@ -53,7 +56,7 @@ int main(int argc, char **argv) {
   printf("ANG => %f\n", game.map->angle);
 
   data.data = &game;
-  data.pixel_size = 2;
+  data.pixel_size = 5;
   data.size_x = game.map->w * CELLSIZE;
   data.size_y = game.map->h * CELLSIZE;
   data.title = "hello :)";

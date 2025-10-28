@@ -23,7 +23,7 @@ static void	blx_bzero(void *ptr, unsigned long size)
 	p = ptr;
 	i = 0;
 	while (i < size)
-		p[i--] = 0;
+		p[i++] = 0;
 }
 
 static void	blx_xfree(void *ptr)
