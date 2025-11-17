@@ -15,9 +15,9 @@
 char	get_tile_at(t_map *map, int x, int y)
 {
 	if ((y >= map->h || y < 0) || (x >= map->w || x < 0))
-		return (0);
+		return ('1');
 	if (!map->data[y])
-		return (0);
+		return ('1');
 	return (map->data[y][x]);
 }
 

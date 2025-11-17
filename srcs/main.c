@@ -56,8 +56,8 @@ int main(int argc, char **argv) {
   printf("ANG => %f\n", game.map->angle);
 
   data.data = &game;
-  data.pixel_size = 5;
-  data.size_x = game.map->w * CELLSIZE;
+  data.pixel_size = 1;
+  data.size_x = game.map->w * CELLSIZE * 5;
   data.size_y = game.map->h * CELLSIZE;
   data.title = "hello :)";
   if (blx_initialize(game_loop, free_func, data, &app))

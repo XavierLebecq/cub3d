@@ -30,7 +30,7 @@
 # endif
 
 # define PI 3.1415f
-# define CELLSIZE 30
+# define CELLSIZE 60
 # define PLAYERSIZE 0.2f
 # define INC PLAYERSIZE * 1.1f
 # define SPEED 5
