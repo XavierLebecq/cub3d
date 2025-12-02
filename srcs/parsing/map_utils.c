@@ -6,7 +6,7 @@
 /*   By: maiboyer <maiboyer@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/23 17:01:19 by maiboyer          #+#    #+#             */
-/*   Updated: 2025/07/23 18:13:09 by maiboyer         ###   ########.fr       */
+/*   Updated: 2025/12/02 15:06:06 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,9 +15,9 @@
 char	get_tile_at(t_map *map, int x, int y)
 {
 	if ((y >= map->h || y < 0) || (x >= map->w || x < 0))
-		return (0);
+		return ('1');
 	if (!map->data[y])
-		return (0);
+		return ('1');
 	return (map->data[y][x]);
 }
 
