@@ -6,7 +6,7 @@
 /*   By: maiboyer <maiboyer@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/23 17:54:23 by maiboyer          #+#    #+#             */
-/*   Updated: 2025/12/04 14:25:49 by maiboyer         ###   ########.fr       */
+/*   Updated: 2025/12/04 14:29:14 by maiboyer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,9 +58,8 @@ t_color get_color(t_blx *ctx, double wall_start, int wall_pixel_pos,
 
   (void)(side);
   out = new_color(0, 0, 0);
-  sprite_get_pixel(
-      &((t_game *)(ctx->app.data))->tex_no,
-      vi2d(0, percent * ((t_game *)(ctx->app.data))->tex_no.height - 1), &out);
+  sprite_get_pixel_normalized(&((t_game *)(ctx->app.data))->tex_no,
+                              vf2d(0, percent), &out);
   return out;
 }
 
@@ -78,10 +77,10 @@ void draw_wall(t_blx *ctx, int x, double wall_height, char side) {
   horizon = (double)ctx->app.size_y / 2.0;
   wall_start = (int)(horizon - wall_height / 2.0);
   wall_end = (int)(horizon + wall_height / 2.0);
-  if (wall_start < 0)
-    wall_start = 0;
-  if (wall_end >= (int)ctx->app.size_y)
-    wall_end = ctx->app.size_y - 1;
+  // if (wall_start < 0)
+  //     wall_start = 0;
+  //   if (wall_end >= (int)ctx->app.size_y)
+  //     wall_end = ctx->app.size_y - 1;
   y = 0;
   while (y < (int)ctx->app.size_y) {
     if (y < wall_start)
