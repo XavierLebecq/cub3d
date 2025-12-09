@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/08 14:34:15 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/07/23 17:59:28 by maiboyer         ###   ########.fr       */
+/*   Updated: 2025/12/09 14:03:52 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,11 +56,20 @@ int main(int argc, char **argv) {
   printf("ANG => %f\n", game.map->angle);
 
   data.data = &game;
-  data.pixel_size = 5;
-  data.size_x = game.map->w * CELLSIZE;
-  data.size_y = game.map->h * CELLSIZE;
+  data.pixel_size = 1;
+  data.size_x = 1200;
+  data.size_y = 800;
   data.title = "hello :)";
   if (blx_initialize(game_loop, free_func, data, &app))
     return ERROR;
+  if (blx_sprite_from_xpm(&app, "./north.xpm", &game.tex_no))
+	  return (printf("WTF open texture"), 1);
+  if (blx_sprite_from_xpm(&app, "./north.xpm", &game.tex_so))
+	  return (printf("WTF open texture"), 1);
+  if (blx_sprite_from_xpm(&app, "./north.xpm", &game.tex_ea))
+	  return (printf("WTF open texture"), 1);
+  if (blx_sprite_from_xpm(&app, "./north.xpm", &game.tex_we))
+	  return (printf("WTF open texture"), 1);
+
   blx_run(app);
 }

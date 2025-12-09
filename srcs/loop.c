@@ -6,7 +6,7 @@
 /*   By: maiboyer <maiboyer@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/23 17:54:23 by maiboyer          #+#    #+#             */
-/*   Updated: 2025/12/04 13:33:55 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/12/09 14:04:42 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,21 @@ double	cast_single_ray(t_game *game, double angle)
 	return (t);
 }
 
-void	draw_wall(t_blx *ctx, int x, double wall_height)
+t_color get_color(t_blx *ctx, double wall_start, int wall_pixel_pos,
+
+                  char side) {
+  t_color out;
+  const double percent = (wall_pixel_pos - wall_start) /
+                         (ctx->app.size_y - wall_start - wall_start);
+
+  (void)(side);
+  out = new_color(0, 0, 0);
+  sprite_get_pixel_normalized(&((t_game *)(ctx->app.data))->tex_no,
+                              vf2d(0, percent), &out);
+  return out;
+}
+
+void	draw_wall(t_blx *ctx, int x, double wall_height, char side)
 {
 	double	horizon;
 	int		wall_start;
@@ -63,17 +77,13 @@ void	draw_wall(t_blx *ctx, int x, double wall_height)
 	horizon = (double)ctx->app.size_y / 2.0;
 	wall_start = (int)(horizon - wall_height / 2.0);
 	wall_end = (int)(horizon + wall_height / 2.0);
-	if (wall_start < 0)
-		wall_start = 0;
-	if (wall_end >= (int)ctx->app.size_y)
-		wall_end = ctx->app.size_y - 1;
 	y = 0;
 	while (y < (int)ctx->app.size_y)
 	{
 		if (y < wall_start)
 			draw_color = COL_CEILING;
 		else if (y <= wall_end)
-			draw_color = COL_WALL;
+			draw_color = get_color(ctx, wall_start, y, side);
 		else
 			draw_color = COL_FLOOR;
 		blx_draw(ctx, vi2d(x, y), draw_color);
@@ -100,7 +110,7 @@ void	cast_all_rays(t_blx *ctx, t_game *game, double fov_rad,
 		if (dist < 0.0001)
 			dist = 0.0001;
 		wall_height = proj_plane / dist;
-		draw_wall(ctx, i, wall_height);
+		draw_wall(ctx, i, wall_height, 'N');
 		i++;
 	}
 }
@@ -113,7 +123,7 @@ bool	game_loop(t_blx *ctx)
 
 	game = ctx->app.data;
 	fov_rad = game->fov * (PI / 180.0);
-	proj_plane = ((double)ctx->app.size_x / 2.0) / tan(fov_rad / 2.0);
+	proj_plane = ((double)(ctx->app.size_x / 2)) / tan(fov_rad / 2);
 	if (handle_input(ctx, game))
 		return (true);
 	blx_clear(ctx, new_color(0x00, 0x00, 0x00));
