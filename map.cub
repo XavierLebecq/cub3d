@@ -2,7 +2,7 @@ F 1,  	 001, 1
 C 2,155,127
 
 NO ./north.xpm
-SO ./north.xpm
+SO ./south.xpm
 EA ./north.xpm
 WE ./north.xpm
 

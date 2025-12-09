@@ -6,7 +6,7 @@
 /*   By: maiboyer <maiboyer@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/11 21:42:31 by maiboyer          #+#    #+#             */
-/*   Updated: 2025/12/09 12:25:22 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/12/09 16:35:33 by maiboyer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,6 @@
 #include <math.h>
 
 void	perform_collision(t_blx *ctx, t_game *game);
-void	handle_mouse_movement(t_blx *ctx, t_game *game);
 
 static inline void	sanitize_input(t_blx *ctx, t_game *game)
 {
@@ -65,9 +64,6 @@ bool	handle_input(t_blx *ctx, t_game *game)
 		game->fov -= 0.25 * PI * ctx->elapsed;
 	if (is_key_held(ctx, KB_o))
 		game->fov = PI / 4;
-	if (BONUS && is_key_pressed(ctx, KB_m))
-		game->mouse_enable = !game->mouse_enable;
-	handle_mouse_movement(ctx, game);
 	sanitize_input(ctx, game);
 	return (perform_collision(ctx, game), false);
 }

@@ -6,7 +6,7 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/06/07 23:15:04 by xlebecq           #+#    #+#              #
-#    Updated: 2025/12/09 14:25:40 by maiboyer         ###   ########.fr        #
+#    Updated: 2025/12/09 16:35:19 by maiboyer         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 NAME = cub3D
@@ -33,10 +33,10 @@ CFLAGS += -g3
 SRC_FILES =                      \
        loop.c                    \
        main.c                    \
+       ray.c                     \
        draw_2d/draw2d.c          \
        movement/collision.c      \
        movement/input.c          \
-       movement/mouse.c          \
        parsing/color.c           \
        parsing/flood_fill.c      \
        parsing/free_map.c        \

@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/08 15:04:22 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/12/09 14:26:29 by maiboyer         ###   ########.fr       */
+/*   Updated: 2025/12/09 16:34:23 by maiboyer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,17 +20,10 @@
 #include <stdio.h>
 
 
-# if BONUS
-# undef BONUS
-# define BONUS 1
-#  define MAP_CHARS "10 NSWED"
-# else
-# define BONUS 0
-#  define MAP_CHARS "10 NSWE"
-# endif
+# define MAP_CHARS "10 NSWE"
 
 # define PI 3.1415f
-# define CELLSIZE 30
+# define CELLSIZE 100
 # define PLAYERSIZE 0.2f
 # define INC PLAYERSIZE * 1.1f
 # define SPEED 5
@@ -119,5 +112,39 @@ bool	str_is_only_charset(const char *s, const char *charset);
 bool	parse_map_map(t_map *map, char **lines, int i);
 
 bool	load_textures(t_blx *blx, t_game *game);
+
+// this is the output of the ray function -> use data from this
+// distance: distance from the wall
+// tex_x: number between 0 and 1 specify which colum of the texture to use
+// angle: angle of the ray
+// side: char (NSWE) that represent which side was hit
+// hit_wall: true if the ray hit a wall, false if ray was too long (MAX_RAY_DIST)
+typedef struct s_ray {
+	double	distance;
+	double	tex_x;
+	double	angle;
+	char	side;
+	bool	hit_wall;
+} t_ray;
+
+// this is used inside the ray function -> never used outside
+// ray: the ray struct
+// direction: result of (cos(angle), sin(angle))
+// current_pos: which tile are we in
+// length1d: the of (start.x->hit_point.x, start.y->hit_point.y)
+// step_dir: which way are we facing, how to go to next tile (1 or -1)
+// ssize: I dont quite remember right now
+// hit_dir: char (X or Y) saying that we hit a WALL on the X axis or the Y axis
+typedef struct s_ray_builder {
+	t_ray	ray;
+	t_vf2d	direction;
+	t_vi2d	current_pos;
+	t_vf2d	length1d;
+	t_vf2d	step_dir;
+	t_vf2d	ssize;
+	char	hit_dir;
+} t_ray_builder;
+
+t_ray cast_ray(t_blx *app, t_game *game, double angle);
 
 #endif
