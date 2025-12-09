@@ -1,15 +1,15 @@
 F 1,  	 001, 1 
 C 2,155,127
 
-NO                    something   1                          
-SO                    something   2                          
-EA                    something   3                          
-WE                    something   4                          
+NO ./north.xpm
+SO ./north.xpm
+EA ./north.xpm
+WE ./north.xpm
 
  1111111
- 10N0011
-100000001
-100000001
-100000001
- 10000001
+ 100000011
+10000010101
+10001100001
+10W00100101
+ 100000011
  1111111

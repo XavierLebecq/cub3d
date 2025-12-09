@@ -6,12 +6,12 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/06/07 23:15:04 by xlebecq           #+#    #+#              #
-#    Updated: 2025/12/04 14:14:50 by maiboyer         ###   ########.fr        #
+#    Updated: 2025/12/09 14:25:40 by maiboyer         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 NAME = cub3D
 CC = cc
-CFLAGS = -Wall -Wextra -Werror -MMD -MP -g3
+CFLAGS = -Wall -Wextra -Werror -MMD -MP -g3 -O2
 RM = rm -f
 
 HEADER_DIR = includes/
@@ -33,7 +33,7 @@ CFLAGS += -g3
 SRC_FILES =                      \
        loop.c                    \
        main.c                    \
-       draw_2d/draw2d.c         \
+       draw_2d/draw2d.c          \
        movement/collision.c      \
        movement/input.c          \
        movement/mouse.c          \
@@ -42,6 +42,7 @@ SRC_FILES =                      \
        parsing/free_map.c        \
        parsing/gnl/gnl.c         \
        parsing/gnl/gnl2.c        \
+       parsing/load_textures.c   \
        parsing/map_part.c        \
        parsing/map_utils.c       \
        parsing/metadata.c        \
@@ -49,6 +50,7 @@ SRC_FILES =                      \
        parsing/str_has_prefix.c  \
        parsing/tab.c             \
        parsing/utils.c           \
+       
 
 SRCS = $(addprefix $(SRCS_DIR), $(SRC_FILES))
 OBJS = $(addprefix $(OBJS_DIR), $(SRC_FILES:.c=.o))

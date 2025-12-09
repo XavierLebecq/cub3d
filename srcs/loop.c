@@ -6,7 +6,7 @@
 /*   By: maiboyer <maiboyer@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/23 17:54:23 by maiboyer          #+#    #+#             */
-/*   Updated: 2025/12/09 14:04:42 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/12/09 14:38:40 by maiboyer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,9 +46,9 @@ double	cast_single_ray(t_game *game, double angle)
 
 	pos.x = game->map->pos.x;
 	pos.y = game->map->pos.y;
-	t = 0.01;
+	t = 0;
 	while (!hit_wall(game, pos, angle, t) && t < 50.0)
-		t += 0.01;
+		t += 0.1;
 	return (t);
 }
 

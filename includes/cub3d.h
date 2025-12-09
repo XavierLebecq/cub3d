@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/08 15:04:22 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/07/23 18:02:33 by maiboyer         ###   ########.fr       */
+/*   Updated: 2025/12/09 14:26:29 by maiboyer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -117,5 +117,7 @@ double	_get_angle(char tile);
 bool	str_is_only_charset(const char *s, const char *charset);
 
 bool	parse_map_map(t_map *map, char **lines, int i);
+
+bool	load_textures(t_blx *blx, t_game *game);
 
 #endif

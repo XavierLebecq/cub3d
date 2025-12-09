@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/08 14:34:15 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/12/09 14:03:52 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/12/09 14:30:57 by maiboyer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,11 +17,16 @@
 #include "get_next_line.h"
 #include "libft.h"
 
-
 bool game_loop(t_blx *ctx);
-void free_func(t_blx_app data)
-{ 
-  free_map(((t_game*)data.data)->map);
+void free_func(t_blx_app data) { 
+	t_game *game;
+
+	game = data.data;
+	free_map(game->map);
+	blx_sprite_free(game->tex_no);
+	blx_sprite_free(game->tex_so);
+	blx_sprite_free(game->tex_ea);
+	blx_sprite_free(game->tex_we);
 }
 
 char **get_all_lines(const char *file);
@@ -41,8 +46,10 @@ int main(int argc, char **argv) {
   if (!game.map)
     return (printf("Failed to parse map '%s'\n", argv[0]), 1);
 
-  printf("C %d,%d,%d\n", game.map->col_ceil.r, game.map->col_ceil.g, game.map->col_ceil.b);
-  printf("F %d,%d,%d\n", game.map->col_floor.r, game.map->col_floor.g, game.map->col_floor.b);
+  printf("C %d,%d,%d\n", game.map->col_ceil.r, game.map->col_ceil.g,
+         game.map->col_ceil.b);
+  printf("F %d,%d,%d\n", game.map->col_floor.r, game.map->col_floor.g,
+         game.map->col_floor.b);
   printf("NO '%s'\n", game.map->tex_no);
   printf("SO '%s'\n", game.map->tex_so);
   printf("WE '%s'\n", game.map->tex_we);
@@ -61,15 +68,8 @@ int main(int argc, char **argv) {
   data.size_y = 800;
   data.title = "hello :)";
   if (blx_initialize(game_loop, free_func, data, &app))
-    return ERROR;
-  if (blx_sprite_from_xpm(&app, "./north.xpm", &game.tex_no))
-	  return (printf("WTF open texture"), 1);
-  if (blx_sprite_from_xpm(&app, "./north.xpm", &game.tex_so))
-	  return (printf("WTF open texture"), 1);
-  if (blx_sprite_from_xpm(&app, "./north.xpm", &game.tex_ea))
-	  return (printf("WTF open texture"), 1);
-  if (blx_sprite_from_xpm(&app, "./north.xpm", &game.tex_we))
-	  return (printf("WTF open texture"), 1);
-
+    return (free_map(game.map), 1);
+  if (!load_textures(&app, &game))
+    app._data.exit = true;
   blx_run(app);
 }

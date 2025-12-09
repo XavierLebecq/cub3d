@@ -6,7 +6,7 @@
 /*   By: maiboyer <maiboyer@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/23 16:37:09 by maiboyer          #+#    #+#             */
-/*   Updated: 2025/07/23 17:36:47 by maiboyer         ###   ########.fr       */
+/*   Updated: 2025/12/09 14:16:05 by maiboyer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,9 @@ static t_map	*parse_map_inner(t_map *map, char **all_lines, char *filename)
 	if (!parse_metadata(map, all_lines))
 		return (free_tab(all_lines), free_map(map), NULL);
 	free_tab(all_lines);
-	if (!is_map_open(map))
+	if (!is_map_open(map) || map->col_ceil.a == 0xFF \
+		|| map->col_floor.a == 0xFF || map->pos.x == -1.f \
+		|| !map->tex_ea || !map->tex_no || !map->tex_so || !map->tex_we)
 		return (free_map(map), NULL);
 	return (map);
 }
