@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/08 14:34:15 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/12/09 14:30:57 by maiboyer         ###   ########.fr       */
+/*   Updated: 2025/12/15 14:16:12 by maiboyer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,10 +16,13 @@
 #include "fcntl.h"
 #include "get_next_line.h"
 #include "libft.h"
+#include <stdlib.h>
 
-bool game_loop(t_blx *ctx);
-void free_func(t_blx_app data) { 
-	t_game *game;
+bool	game_loop(t_blx *ctx);
+
+void	free_func(t_blx_app data)
+{
+	t_game	*game;
 
 	game = data.data;
 	free_map(game->map);
@@ -29,47 +32,31 @@ void free_func(t_blx_app data) {
 	blx_sprite_free(game->tex_we);
 }
 
-char **get_all_lines(const char *file);
+char	**get_all_lines(const char *file);
 
-int main(int argc, char **argv) {
-  t_blx app;
-  t_blx_app data;
-  t_game game;
+int	main(int argc, char **argv)
+{
+	t_blx		app;
+	t_blx_app	data;
+	t_game		game;
 
-  (void)(argc--, argv++);
-  (void)(argc);
-
-  ft_bzero(&game, sizeof(game));
-  game.fov = 60;
-  game.mouse_enable = false;
-  game.map = parse_map(argv[0]);
-  if (!game.map)
-    return (printf("Failed to parse map '%s'\n", argv[0]), 1);
-
-  printf("C %d,%d,%d\n", game.map->col_ceil.r, game.map->col_ceil.g,
-         game.map->col_ceil.b);
-  printf("F %d,%d,%d\n", game.map->col_floor.r, game.map->col_floor.g,
-         game.map->col_floor.b);
-  printf("NO '%s'\n", game.map->tex_no);
-  printf("SO '%s'\n", game.map->tex_so);
-  printf("WE '%s'\n", game.map->tex_we);
-  printf("EA '%s'\n", game.map->tex_ea);
-  printf("\n");
-  for (int i = 0; game.map->data[i]; i++) {
-    printf("'%s'\n", game.map->data[i]);
-  }
-  printf("\n");
-  printf("POS => (%f, %f)\n", game.map->pos.x, game.map->pos.y);
-  printf("ANG => %f\n", game.map->angle);
-
-  data.data = &game;
-  data.pixel_size = 1;
-  data.size_x = 1200;
-  data.size_y = 800;
-  data.title = "hello :)";
-  if (blx_initialize(game_loop, free_func, data, &app))
-    return (free_map(game.map), 1);
-  if (!load_textures(&app, &game))
-    app._data.exit = true;
-  blx_run(app);
+	(void)malloc(3);
+	(void)(argc--, argv++);
+	(void)(argc);
+	ft_bzero(&game, sizeof(game));
+	game.fov = 45;
+	game.mouse_enable = false;
+	game.map = parse_map(argv[0]);
+	if (!game.map)
+		return (printf("Failed to parse map '%s'\n", argv[0]), 1);
+	data.data = &game;
+	data.pixel_size = 1;
+	data.size_x = 1200;
+	data.size_y = 800;
+	data.title = "hello :)";
+	if (blx_initialize(game_loop, free_func, data, &app))
+		return (free_map(game.map), 1);
+	if (!load_textures(&app, &game))
+		app._data.exit = true;
+	blx_run(app);
 }

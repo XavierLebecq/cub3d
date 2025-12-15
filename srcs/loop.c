@@ -6,7 +6,7 @@
 /*   By: maiboyer <maiboyer@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/23 17:54:23 by maiboyer          #+#    #+#             */
-/*   Updated: 2025/12/15 13:45:58 by maiboyer         ###   ########.fr       */
+/*   Updated: 2025/12/15 14:06:04 by maiboyer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,6 +90,7 @@ void	cast_all_rays(t_blx *ctx, t_game *game, double fov_rad,
 	double	wall_height;
 
 	i = 0;
+	(void)(proj_plane);
 	while (i < (int)ctx->app.size_x)
 	{
 		ray_angle = game->map->angle - (fov_rad / 2.0) + ((double)i
@@ -98,7 +99,7 @@ void	cast_all_rays(t_blx *ctx, t_game *game, double fov_rad,
 		ray.distance *= cos(ray_angle - game->map->angle);
 		if (ray.distance < 0.0001)
 			ray.distance = 0.0001;
-		wall_height = proj_plane / ray.distance;
+		wall_height = ctx->app.size_y / ray.distance;
 		draw_wall(ctx, i, wall_height, ray);
 		i++;
 	}
