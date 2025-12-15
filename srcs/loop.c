@@ -6,7 +6,7 @@
 /*   By: maiboyer <maiboyer@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/23 17:54:23 by maiboyer          #+#    #+#             */
-/*   Updated: 2025/12/09 16:29:34 by maiboyer         ###   ########.fr       */
+/*   Updated: 2025/12/15 13:18:57 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,11 +15,8 @@
 #include "cub3d.h"
 #include <math.h>
 
-#define COL_CEILING new_color(100, 100, 255)
-#define COL_WALL new_color(200, 200, 200)
-#define COL_FLOOR new_color(80, 80, 80)
-
 bool handle_input(t_blx *ctx, t_game *game);
+
 t_color get_color(t_blx *ctx, double wall_start, int wall_pixel_pos,
                   t_ray ray) {
   t_color out;
@@ -62,11 +59,11 @@ void draw_wall(t_blx *ctx, int x, double wall_height, t_ray ray) {
   y = 0;
   while (y < (int)ctx->app.size_y) {
     if (y < wall_start)
-      draw_color = COL_CEILING;
+      draw_color = ((t_game *)ctx->app.data)->map->col_ceil;
     else if (y <= wall_end)
       draw_color = get_color(ctx, wall_start, y, ray);
     else
-      draw_color = COL_FLOOR;
+      draw_color = ((t_game *)ctx->app.data)->map->col_floor;
     blx_draw(ctx, vi2d(x, y), draw_color);
     y++;
   }
