@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/08 15:04:22 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/12/09 16:34:23 by maiboyer         ###   ########.fr       */
+/*   Updated: 2025/12/15 13:45:49 by maiboyer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -145,6 +145,6 @@ typedef struct s_ray_builder {
 	char	hit_dir;
 } t_ray_builder;
 
-t_ray cast_ray(t_blx *app, t_game *game, double angle);
+t_ray cast_ray(t_game *game, double angle);
 
 #endif
