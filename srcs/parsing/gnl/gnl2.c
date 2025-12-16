@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/04/12 10:45:26 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/07/05 22:56:32 by maiboyer         ###   ########.fr       */
+/*   Updated: 2025/12/16 14:33:27 by maiboyer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,9 +78,11 @@ void	ft_rest(t_list **lst)
 	if (!*lst)
 		return ;
 	rest = malloc(BUFFER_SIZE + 1);
-	lst_rest = malloc(sizeof(t_list));
-	if (!rest || !lst_rest)
+	if (!rest)
 		return ;
+	lst_rest = malloc(sizeof(t_list));
+	if (!lst_rest)
+		return (free(rest));
 	last_lst = ft_lstlast(*lst);
 	while (last_lst->content[i] != '\0' && last_lst->content[i] != '\n')
 		i += 1;
