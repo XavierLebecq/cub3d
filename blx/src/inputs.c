@@ -6,7 +6,7 @@
 /*   By: maiboyer <maiboyer@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/15 16:38:08 by maiboyer          #+#    #+#             */
-/*   Updated: 2025/06/23 23:31:26 by maiboyer         ###   ########.fr       */
+/*   Updated: 2025/12/16 13:55:30 by maiboyer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,6 @@ t_error	create_inputs_manager(t_blx *ctx)
 {
 	t_blx_input	inputs_manager;
 
-	(void)(ctx);
 	inputs_manager = (t_blx_input){
 		.mouse = 0,
 		.keysyms_held = alloc_input_vector(),

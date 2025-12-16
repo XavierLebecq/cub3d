@@ -6,7 +6,7 @@
 /*   By: maiboyer <maiboyer@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/09 15:05:30 by maiboyer          #+#    #+#             */
-/*   Updated: 2025/12/15 13:45:34 by maiboyer         ###   ########.fr       */
+/*   Updated: 2025/12/16 13:54:18 by maiboyer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,7 @@ static void	ray_set_length1d(t_game *game, t_ray_builder *ray)
 	}
 }
 
-static void	ray_step(t_game *game, t_ray_builder *ray)
+static void	ray_step(t_ray_builder *ray)
 {
 	if (ray->length1d.x < ray->length1d.y)
 	{
@@ -65,12 +65,10 @@ static void	ray_step(t_game *game, t_ray_builder *ray)
 		ray->length1d.y += ray->ssize.y;
 		ray->hit_dir = 'Y';
 	}
-	(void)(game);
 }
 
 static void	ray_set_side(t_game *game, t_ray_builder *builder)
 {
-	(void)(game);
 	if (builder->hit_dir == 'X')
 	{
 		if (builder->direction.x > 0)
@@ -93,18 +91,6 @@ static void	ray_set_side(t_game *game, t_ray_builder *builder)
 		builder->ray.tex_x = 1.0 - builder->ray.tex_x;
 }
 
-/*
-// UNCOMMENT THIS TO SHOW 2D VIEW
-blx_draw_circle(app,
-			vi2d((cos(builder.ray.angle) * builder.ray.distance +
-					(double)(game->map->pos.x)) *
-					CELLSIZE,
-				(sin(builder.ray.angle) * builder.ray.distance +
-					(double)(game->map->pos.y)) *
-					CELLSIZE),
-			CELLSIZE / 10, new_color(0, 255, 0))
-*/
-
 t_ray	cast_ray(t_game *game, double angle)
 {
 	t_ray_builder	builder;
@@ -120,7 +106,7 @@ t_ray	cast_ray(t_game *game, double angle)
 	builder.ray.distance = 0;
 	while (builder.ray.distance < MAX_RAY_LENGTH)
 	{
-		ray_step(game, &builder);
+		ray_step(&builder);
 		if (get_tile_at(game->map, builder.current_pos.x,
 				builder.current_pos.y) == '1')
 		{

@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/08 14:34:15 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/12/15 14:16:12 by maiboyer         ###   ########.fr       */
+/*   Updated: 2025/12/16 13:54:38 by maiboyer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,6 @@ int	main(int argc, char **argv)
 	t_blx_app	data;
 	t_game		game;
 
-	(void)malloc(3);
 	(void)(argc--, argv++);
 	(void)(argc);
 	ft_bzero(&game, sizeof(game));
