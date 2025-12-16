@@ -6,7 +6,7 @@
 /*   By: maiboyer <maiboyer@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/14 15:07:52 by maiboyer          #+#    #+#             */
-/*   Updated: 2025/06/23 17:49:26 by maiboyer         ###   ########.fr       */
+/*   Updated: 2025/12/16 13:43:34 by maiboyer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,12 +24,12 @@ unsigned int	keysym_to_bit_index(t_keysym key)
 
 bool	get_key(t_keystorage *key_storage, t_keysym keysym)
 {
-	unsigned int	index;
+	unsigned int	idx;
 
-	index = keysym_to_bit_index(keysym);
-	if (index == 0 || index / 8 > sizeof(*key_storage))
+	idx = keysym_to_bit_index(keysym);
+	if (idx == 0 || idx > sizeof(*key_storage))
 		return (false);
-	return (!!(key_storage->inner[index / 8] & (1 << (index % 8))));
+	return (key_storage->inner[idx]);
 }
 
 bool	is_key_pressed(t_blx *ctx, t_keysym key)

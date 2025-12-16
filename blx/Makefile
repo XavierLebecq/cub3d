@@ -6,7 +6,7 @@
 #    By: maiboyer <maiboyer@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/06/23 17:00:51 by maiboyer          #+#    #+#              #
-#    Updated: 2025/06/24 00:30:23 by maiboyer         ###   ########.fr        #
+#    Updated: 2025/12/16 13:40:33 by maiboyer         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -17,25 +17,18 @@ MLX_DIR    ?= ../mlx
 
 SRCS_FILES=                                                                    \
 blx.c                                                                          \
-blx_create_fontsheet.c                                                         \
 blx_handlers.c                                                                 \
 blx_keycode.c                                                                  \
 draw/draw.c                                                                    \
-draw/draw_circle.c                                                             \
-draw/draw_line.c                                                               \
-draw/draw_rect.c                                                               \
-draw/draw_sprite.c                                                             \
-draw/draw_string.c                                                             \
 inputs.c                                                                       \
 logic.c                                                                        \
-mouse.c                                                                        \
-sprite/draw_image.c                                                            \
-sprite/draw_pixel_onto.c                                                       \
-sprite/draw_string.c                                                           \
 sprite/free_image.c                                                            \
 sprite/get_pixel.c                                                             \
 sprite/new_image.c                                                             \
-sprite/sprite_draw_onto_sprite.c
+sprite/draw_pixel_onto.c                                                       \
+
+#sprite/draw_image.c
+#sprite/sprite_draw_onto_sprite.c
 
 NAME=libblx.a
 

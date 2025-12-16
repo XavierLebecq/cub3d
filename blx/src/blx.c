@@ -6,7 +6,7 @@
 /*   By: maiboyer <maiboyer@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/14 18:01:06 by maiboyer          #+#    #+#             */
-/*   Updated: 2025/06/23 23:28:43 by maiboyer         ###   ########.fr       */
+/*   Updated: 2025/12/16 13:38:27 by maiboyer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,16 +37,12 @@ t_error	blx_initialize(t_run_function func, t_free_function free_fn, \
 						data.size_y * data.pixel_size, &ctx->_data.screen))
 		return (free_input_manager(ctx->inputs), \
 			mlx_destroy_display(ctx->mlx), free(ctx->mlx), ERROR);
-	if (blx_create_fontsheet(ctx))
-		return (free_input_manager(ctx->inputs), \
-			blx_sprite_free(ctx->_data.screen), \
-			mlx_destroy_display(ctx->mlx), free(ctx->mlx), ERROR);
 	ctx->win = mlx_new_window(ctx->mlx, data.size_x * data.pixel_size, \
 							data.size_y * data.pixel_size, data.title);
 	if (ctx->win == NULL)
 		return (free_input_manager(ctx->inputs), \
 			blx_sprite_free(ctx->_data.screen), \
-			blx_sprite_free(ctx->_data.font), mlx_destroy_display(ctx->mlx),
+			mlx_destroy_display(ctx->mlx),
 			free(ctx->mlx), ERROR);
 	return (NO_ERROR);
 }
@@ -65,7 +61,6 @@ void	blx_run(t_blx app)
 void	blx_free(t_blx app)
 {
 	blx_sprite_free(app._data.screen);
-	blx_sprite_free(app._data.font);
 	mlx_do_key_autorepeaton(app.mlx);
 	if (app.mem_free)
 		app.mem_free(app.app);

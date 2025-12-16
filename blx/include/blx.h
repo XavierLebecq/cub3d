@@ -6,7 +6,7 @@
 /*   By: maiboyer <maiboyer@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/13 17:05:45 by maiboyer          #+#    #+#             */
-/*   Updated: 2025/06/23 23:27:16 by maiboyer         ###   ########.fr       */
+/*   Updated: 2025/12/16 13:37:58 by maiboyer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,6 @@ typedef struct s_blx_data
 	t_sprite				screen;
 	bool					exit;
 	t_draw_mode				draw_mode;
-	t_sprite				font;
 }							t_blx_data;
 
 typedef struct s_blx
@@ -129,14 +128,6 @@ void						blx_clear(t_blx *app, t_color col);
 void						sprite_draw_onto(t_sprite *dest, t_vi2d pos,
 								t_sprite *source);
 
-/// @brief Draw a string onto the screen
-/// @param app the BLX context
-/// @param pos the position to draw the string at
-/// @param s the string to draw
-/// @param col  the color of the string
-void						blx_draw_string(t_blx *app, t_vi2d pos,
-								const char *s, t_color col);
-
 static inline t_draw_mode	get_draw_mode(t_blx *app)
 {
 	return (app->_data.draw_mode);
@@ -146,17 +137,5 @@ static inline void	set_draw_mode(t_blx *app, t_draw_mode mode)
 {
 	app->_data.draw_mode = mode;
 }
-
-void						blx_draw_circle(t_blx *app, \
-								t_vi2d center, int r, t_color col);
-void						blx_draw_line(t_blx *ctx, \
-								t_vi2d p1, t_vi2d p2, t_color col);
-void						blx_draw_rect(t_blx *ctx, \
-								t_vi2d p1, t_vi2d p2, t_color col);
-void						blx_fill_rect(t_blx *ctx, \
-								t_vi2d p1, t_vi2d p2, t_color col);
-
-t_vi2d						blx_get_mouse_delta(t_blx *blx);
-void						blx_set_mouse_pos(t_blx *blx, t_vi2d pos);
 
 #endif
