@@ -6,7 +6,7 @@
 /*   By: maiboyer <maiboyer@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/15 18:06:06 by maiboyer          #+#    #+#             */
-/*   Updated: 2025/12/16 13:35:17 by maiboyer         ###   ########.fr       */
+/*   Updated: 2025/12/16 13:44:36 by maiboyer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,6 @@
 #include <sys/time.h>
 #include <stdio.h>
 #include <stdlib.h>
-
 
 static void	blx_stop(t_blx *app)
 {
