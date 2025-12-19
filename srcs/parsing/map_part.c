@@ -6,7 +6,7 @@
 /*   By: maiboyer <maiboyer@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/05 23:10:02 by maiboyer          #+#    #+#             */
-/*   Updated: 2025/07/23 18:12:33 by maiboyer         ###   ########.fr       */
+/*   Updated: 2025/12/19 14:13:39 by maiboyer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,7 @@ bool	parse_map_map(t_map *map, char **lines, int i)
 		while (lines[j][++k])
 		{
 			if (lines[j][k] == ' ')
-				lines[j][k] = '1';
+				lines[j][k] = '0';
 			if (ft_strchr("NSWE", lines[j][k]) != NULL)
 			{
 				if (map->pos.x != -1.f)
